@@ -20,14 +20,14 @@ Copy the three folders of `skills/` into your Claude Code skills folder, then op
 
 macOS / Linux / Git Bash:
 ```bash
-git clone https://github.com/jer27-kbs/still-human-skills.git
-mkdir -p ~/.claude/skills && cp -r still-human-skills/skills/* ~/.claude/skills/
+git clone https://github.com/jer27-kbs/stikman3D-human-skills.git
+mkdir -p ~/.claude/skills && cp -r stikman3D-human-skills/skills/* ~/.claude/skills/
 ```
 Windows PowerShell:
 ```powershell
-git clone https://github.com/jer27-kbs/still-human-skills.git
+git clone https://github.com/jer27-kbs/stikman3D-human-skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force still-human-skills\skills\* "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force stikman3D-human-skills\skills\* "$HOME\.claude\skills\"
 ```
 Needs Node 22.18+ and ffmpeg. `video-rea` also needs Python with Pillow and numpy.
 
