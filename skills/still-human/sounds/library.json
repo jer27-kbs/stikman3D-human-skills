@@ -1,0 +1,2288 @@
+[
+ {
+  "id": "birds-park-182503",
+  "kind": "birds",
+  "material": "park",
+  "type": "bed",
+  "tags": [],
+  "file": "birds-park-182503.flac",
+  "title": "Birds Chirping 01 - Down small park lane",
+  "author": "swiftoid",
+  "source": "https://freesound.org/s/182503/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 14.05525,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.5,
+    "at": 1.5,
+    "end": 12.745000000000001,
+    "db": -26.083356333942834
+   }
+  ]
+ },
+ {
+  "id": "body-fall-346693",
+  "kind": "body",
+  "material": "fall",
+  "type": "hit",
+  "tags": [
+   "fall"
+  ],
+  "file": "body-fall-346693.flac",
+  "title": "Body fall_03.wav",
+  "author": "Adam_N",
+  "source": "https://freesound.org/s/346693/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.9656666666666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.766,
+    "at": 0.875,
+    "end": 1.175,
+    "db": -15.591551384603921
+   }
+  ]
+ },
+ {
+  "id": "body-fall-346695",
+  "kind": "body",
+  "material": "fall",
+  "type": "hit",
+  "tags": [
+   "fall"
+  ],
+  "file": "body-fall-346695.flac",
+  "title": "Body fall_01.wav",
+  "author": "Adam_N",
+  "source": "https://freesound.org/s/346695/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5692291666666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.596,
+    "at": 0.665,
+    "end": 0.9650000000000001,
+    "db": -16.177542471576686
+   }
+  ]
+ },
+ {
+  "id": "box-fall-215472",
+  "kind": "box",
+  "material": "fall",
+  "type": "hit",
+  "tags": [
+   "cardboard"
+  ],
+  "file": "box-fall-215472.flac",
+  "title": "CardboardBoxes_04.wav",
+  "author": "JoeNovice",
+  "source": "https://freesound.org/s/215472/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 8.3856875,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.8160000000000001,
+    "at": 0.87,
+    "end": 1.17,
+    "db": -21.408501186408103
+   },
+   {
+    "start": 1.801,
+    "at": 1.835,
+    "end": 2.135,
+    "db": -22.533007332164033
+   },
+   {
+    "start": 2.426,
+    "at": 2.44,
+    "end": 2.7399999999999998,
+    "db": -11.096837618234385
+   },
+   {
+    "start": 6.806000000000001,
+    "at": 6.82,
+    "end": 7.515000000000001,
+    "db": -23.625827898591357
+   },
+   {
+    "start": 7.106000000000001,
+    "at": 7.140000000000001,
+    "end": 7.48,
+    "db": -22.453257839591593
+   }
+  ]
+ },
+ {
+  "id": "box-handle-215476",
+  "kind": "box",
+  "material": "handle",
+  "type": "hit",
+  "tags": [
+   "cardboard"
+  ],
+  "file": "box-handle-215476.flac",
+  "title": "CardboardBoxes_05.wav",
+  "author": "JoeNovice",
+  "source": "https://freesound.org/s/215476/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 8.238625,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.701,
+    "at": 0.705,
+    "end": 0.886,
+    "db": -19.60524228273842
+   },
+   {
+    "start": 0.886,
+    "at": 0.92,
+    "end": 1.156,
+    "db": -27.655384632508245
+   },
+   {
+    "start": 1.491,
+    "at": 1.5250000000000001,
+    "end": 1.8250000000000002,
+    "db": -30.256113176311064
+   },
+   {
+    "start": 2.011,
+    "at": 2.025,
+    "end": 2.38,
+    "db": -32.31900034009778
+   },
+   {
+    "start": 2.416,
+    "at": 2.575,
+    "end": 3.08,
+    "db": -22.101361794954713
+   },
+   {
+    "start": 2.851,
+    "at": 2.8850000000000002,
+    "end": 3.1510000000000002,
+    "db": -22.02816593675393
+   },
+   {
+    "start": 3.1510000000000002,
+    "at": 3.24,
+    "end": 3.6750000000000003,
+    "db": -21.28700333130149
+   },
+   {
+    "start": 3.5460000000000003,
+    "at": 3.58,
+    "end": 3.88,
+    "db": -30.751569293362053
+   },
+   {
+    "start": 3.956,
+    "at": 4.075,
+    "end": 4.38,
+    "db": -21.41834413280529
+   },
+   {
+    "start": 4.4510000000000005,
+    "at": 4.485,
+    "end": 4.581,
+    "db": -23.520092999983348
+   },
+   {
+    "start": 4.581,
+    "at": 4.615,
+    "end": 4.801,
+    "db": -31.984099282826257
+   },
+   {
+    "start": 4.801,
+    "at": 4.8100000000000005,
+    "end": 4.9910000000000005,
+    "db": -21.345719954368995
+   },
+   {
+    "start": 4.9910000000000005,
+    "at": 5.03,
+    "end": 5.33,
+    "db": -24.11151558270172
+   },
+   {
+    "start": 5.521000000000001,
+    "at": 5.565,
+    "end": 5.865,
+    "db": -18.674211418480645
+   },
+   {
+    "start": 7.021000000000001,
+    "at": 7.03,
+    "end": 7.33,
+    "db": -26.436772931375444
+   },
+   {
+    "start": 7.446000000000001,
+    "at": 7.455,
+    "end": 7.79,
+    "db": -32.03394438950098
+   }
+  ]
+ },
+ {
+  "id": "breath-in-65621",
+  "kind": "breath",
+  "material": "in",
+  "type": "hit",
+  "tags": [
+   "breath"
+  ],
+  "file": "breath-in-65621.flac",
+  "title": "Inhale_10115b.wav",
+  "author": "otherthings",
+  "source": "https://freesound.org/s/65621/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.2904375,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.141,
+    "at": 0.27,
+    "end": 0.81,
+    "db": -23.45880364732261
+   },
+   {
+    "start": 0.641,
+    "at": 0.675,
+    "end": 0.9750000000000001,
+    "db": -33.48447371105063
+   }
+  ]
+ },
+ {
+  "id": "breath-sniff-93030",
+  "kind": "breath",
+  "material": "sniff",
+  "type": "hit",
+  "tags": [
+   "sniff"
+  ],
+  "file": "breath-sniff-93030.flac",
+  "title": "Sneeze and Sniffle 44hzStereo.wav",
+  "author": "higginsdj",
+  "source": "https://freesound.org/s/93030/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 5.4476875,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.356,
+    "at": 1.3900000000000001,
+    "end": 2.09,
+    "db": -11.414671666404004
+   },
+   {
+    "start": 1.7810000000000001,
+    "at": 1.87,
+    "end": 2.17,
+    "db": -12.474937209385866
+   }
+  ]
+ },
+ {
+  "id": "bulb-379408",
+  "kind": "bulb",
+  "type": "hit",
+  "tags": [],
+  "file": "bulb-379408.flac",
+  "title": "11pop.wav",
+  "author": "an2netto",
+  "source": "https://freesound.org/s/379408/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 0.646375,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.286,
+    "at": 0.295,
+    "end": 0.595,
+    "db": -29.202646272312588
+   }
+  ]
+ },
+ {
+  "id": "cello-257749",
+  "kind": "cello",
+  "type": "tone",
+  "tags": [],
+  "file": "cello-257749.flac",
+  "title": "cello-C2.wav",
+  "author": "xserra",
+  "source": "https://freesound.org/s/257749/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 6.805354166666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.24500000000000002,
+    "at": 0.265,
+    "end": 6.805354166666667,
+    "db": -25.71322897067173
+   }
+  ],
+  "hz": 65.54
+ },
+ {
+  "id": "cello-257996",
+  "kind": "cello",
+  "type": "tone",
+  "tags": [],
+  "file": "cello-257996.flac",
+  "title": "cello-D2.wav",
+  "author": "xserra",
+  "source": "https://freesound.org/s/257996/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 4.912958333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.23500000000000001,
+    "at": 0.255,
+    "end": 4.912958333333333,
+    "db": -27.280107383375963
+   }
+  ],
+  "hz": 72.76
+ },
+ {
+  "id": "cello-48024",
+  "kind": "cello",
+  "type": "tone",
+  "tags": [],
+  "file": "cello-48024.flac",
+  "title": "A3.wav",
+  "author": "smoseson",
+  "source": "https://freesound.org/s/48024/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 12.346333333333334,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.005000000000000001,
+    "at": 0.025,
+    "end": 12.025,
+    "db": -32.455724217657206
+   }
+  ],
+  "hz": 220.5
+ },
+ {
+  "id": "city-cars-344573",
+  "kind": "city",
+  "material": "cars",
+  "type": "bed",
+  "tags": [],
+  "file": "city-cars-344573.flac",
+  "title": "City_Ambience_Cars_Night.wav",
+  "author": "kmyers1316",
+  "source": "https://freesound.org/s/344573/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 22.5146875,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 3.75,
+    "at": 3.75,
+    "end": 21.76,
+    "db": -42.9798978995234
+   }
+  ]
+ },
+ {
+  "id": "city-night-212146",
+  "kind": "city",
+  "material": "night",
+  "type": "bed",
+  "tags": [],
+  "file": "city-night-212146.flac",
+  "title": "120307_ManhattanWide01.wav",
+  "author": "blaukreuz",
+  "source": "https://freesound.org/s/212146/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 27.32,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 7,
+    "at": 7,
+    "end": 27,
+    "db": -41.145931470137825
+   }
+  ]
+ },
+ {
+  "id": "clock-tick-31939",
+  "kind": "clock-tick",
+  "type": "hit",
+  "tags": [],
+  "file": "clock-tick-31939.flac",
+  "title": "PLASTICCLOCKTICK01A.wav",
+  "author": "klangfabrik",
+  "source": "https://freesound.org/s/31939/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 19.975625,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0,
+    "at": 0.035,
+    "end": 0.33499999999999996,
+    "db": -14.796547867472318
+   },
+   {
+    "start": 0.971,
+    "at": 1.035,
+    "end": 1.335,
+    "db": -16.63706193857578
+   },
+   {
+    "start": 1.976,
+    "at": 2.035,
+    "end": 2.335,
+    "db": -17.608805112725147
+   },
+   {
+    "start": 2.971,
+    "at": 3.0100000000000002,
+    "end": 3.31,
+    "db": -19.015166617544185
+   },
+   {
+    "start": 3.976,
+    "at": 4.035,
+    "end": 4.335,
+    "db": -15.46876320872058
+   },
+   {
+    "start": 4.976000000000001,
+    "at": 5.035,
+    "end": 5.335,
+    "db": -16.80137476096661
+   },
+   {
+    "start": 5.941000000000001,
+    "at": 6.01,
+    "end": 6.31,
+    "db": -15.41855387207451
+   },
+   {
+    "start": 6.966,
+    "at": 7.005,
+    "end": 7.305,
+    "db": -15.753435390655328
+   },
+   {
+    "start": 7.966,
+    "at": 8,
+    "end": 8.3,
+    "db": -17.78781807169342
+   },
+   {
+    "start": 8.951,
+    "at": 9,
+    "end": 9.3,
+    "db": -16.057877108533198
+   },
+   {
+    "start": 9.956000000000001,
+    "at": 10,
+    "end": 10.3,
+    "db": -15.434725002191236
+   },
+   {
+    "start": 10.951,
+    "at": 11,
+    "end": 11.3,
+    "db": -15.216810724516721
+   },
+   {
+    "start": 11.941,
+    "at": 12.005,
+    "end": 12.305000000000001,
+    "db": -16.149212407824805
+   },
+   {
+    "start": 12.956000000000001,
+    "at": 13,
+    "end": 13.3,
+    "db": -15.770581873056827
+   },
+   {
+    "start": 13.941,
+    "at": 13.975,
+    "end": 14.275,
+    "db": -17.610517436072655
+   },
+   {
+    "start": 14.941,
+    "at": 15,
+    "end": 15.3,
+    "db": -17.337349679113153
+   },
+   {
+    "start": 15.951,
+    "at": 16,
+    "end": 16.3,
+    "db": -18.347766552279726
+   },
+   {
+    "start": 16.941,
+    "at": 17,
+    "end": 17.3,
+    "db": -17.671816034348105
+   },
+   {
+    "start": 17.965999999999998,
+    "at": 18.015,
+    "end": 18.315,
+    "db": -15.975082819200761
+   },
+   {
+    "start": 18.945999999999998,
+    "at": 19,
+    "end": 19.3,
+    "db": -14.452546827350805
+   }
+  ]
+ },
+ {
+  "id": "cloth-13849",
+  "kind": "cloth",
+  "type": "hit",
+  "tags": [],
+  "file": "cloth-13849.flac",
+  "title": "8.wav",
+  "author": "adcbicycle",
+  "source": "https://freesound.org/s/13849/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 2.9489375,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.016,
+    "at": 0.02,
+    "end": 0.32,
+    "db": -42.090861604486214
+   },
+   {
+    "start": 0.641,
+    "at": 0.675,
+    "end": 0.9750000000000001,
+    "db": -44.74315847771748
+   },
+   {
+    "start": 1.381,
+    "at": 1.385,
+    "end": 1.606,
+    "db": -45.90749665730037
+   },
+   {
+    "start": 1.606,
+    "at": 1.6400000000000001,
+    "end": 1.7810000000000001,
+    "db": -43.72972969798319
+   },
+   {
+    "start": 1.7810000000000001,
+    "at": 1.815,
+    "end": 2.1149999999999998,
+    "db": -44.57716193125503
+   },
+   {
+    "start": 2.216,
+    "at": 2.25,
+    "end": 2.6550000000000002,
+    "db": -47.49300344830475
+   }
+  ]
+ },
+ {
+  "id": "cloth-14186",
+  "kind": "cloth",
+  "type": "hit",
+  "tags": [],
+  "file": "cloth-14186.flac",
+  "title": "38.wav",
+  "author": "adcbicycle",
+  "source": "https://freesound.org/s/14186/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 5.027125,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.236,
+    "at": 0.27,
+    "end": 0.5700000000000001,
+    "db": -33.89419414815017
+   },
+   {
+    "start": 1.2510000000000001,
+    "at": 1.31,
+    "end": 1.61,
+    "db": -32.059172249176996
+   },
+   {
+    "start": 1.696,
+    "at": 1.795,
+    "end": 2.086,
+    "db": -23.070869032777885
+   },
+   {
+    "start": 2.086,
+    "at": 2.23,
+    "end": 2.53,
+    "db": -32.50177881903916
+   },
+   {
+    "start": 4.881,
+    "at": 4.92,
+    "end": 5.027125,
+    "db": -27.13701432765599
+   }
+  ]
+ },
+ {
+  "id": "cloth-jacket-97171",
+  "kind": "cloth",
+  "material": "jacket",
+  "type": "hit",
+  "tags": [],
+  "file": "cloth-jacket-97171.flac",
+  "title": "Vårjacka.wav",
+  "author": "Ryding",
+  "source": "https://freesound.org/s/97171/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 14.526,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.291,
+    "at": 0.37,
+    "end": 1.025,
+    "db": -27.131854511056687
+   },
+   {
+    "start": 1.016,
+    "at": 1.05,
+    "end": 1.35,
+    "db": -33.92049367062826
+   },
+   {
+    "start": 1.411,
+    "at": 1.445,
+    "end": 1.935,
+    "db": -33.95352437852581
+   },
+   {
+    "start": 1.716,
+    "at": 1.75,
+    "end": 2.05,
+    "db": -32.21417750064336
+   },
+   {
+    "start": 3.561,
+    "at": 3.595,
+    "end": 3.895,
+    "db": -31.349564236127463
+   },
+   {
+    "start": 4.196000000000001,
+    "at": 4.23,
+    "end": 4.875,
+    "db": -34.1732825565662
+   },
+   {
+    "start": 4.621,
+    "at": 4.655,
+    "end": 4.955,
+    "db": -31.71546716461897
+   },
+   {
+    "start": 5.276000000000001,
+    "at": 5.3500000000000005,
+    "end": 5.89,
+    "db": -27.6500808284693
+   },
+   {
+    "start": 5.691000000000001,
+    "at": 5.7250000000000005,
+    "end": 5.936000000000001,
+    "db": -34.60512725705837
+   },
+   {
+    "start": 5.936000000000001,
+    "at": 5.97,
+    "end": 6.345,
+    "db": -31.461562179139623
+   },
+   {
+    "start": 6.456,
+    "at": 6.49,
+    "end": 6.676,
+    "db": -35.87491913631456
+   },
+   {
+    "start": 6.676,
+    "at": 6.79,
+    "end": 7.09,
+    "db": -30.52624012631753
+   },
+   {
+    "start": 7.146000000000001,
+    "at": 7.18,
+    "end": 7.391000000000001,
+    "db": -34.5439902010638
+   },
+   {
+    "start": 7.391000000000001,
+    "at": 7.46,
+    "end": 7.835,
+    "db": -26.562169727279
+   },
+   {
+    "start": 7.9510000000000005,
+    "at": 7.98,
+    "end": 8.280000000000001,
+    "db": -37.13571658446618
+   },
+   {
+    "start": 10.401,
+    "at": 10.485,
+    "end": 10.785,
+    "db": -32.09603324298223
+   },
+   {
+    "start": 11.706000000000001,
+    "at": 11.74,
+    "end": 12.305,
+    "db": -33.5117208687215
+   },
+   {
+    "start": 12.306000000000001,
+    "at": 12.39,
+    "end": 12.591000000000001,
+    "db": -31.813360698369216
+   },
+   {
+    "start": 12.591000000000001,
+    "at": 12.625,
+    "end": 13.315,
+    "db": -32.90300060776778
+   },
+   {
+    "start": 13.086,
+    "at": 13.23,
+    "end": 13.530000000000001,
+    "db": -23.760296811406903
+   },
+   {
+    "start": 13.791,
+    "at": 13.825000000000001,
+    "end": 14.125000000000002,
+    "db": -37.57686110982971
+   }
+  ]
+ },
+ {
+  "id": "creak-wood-159645",
+  "kind": "creak",
+  "material": "wood",
+  "type": "hit",
+  "tags": [],
+  "file": "creak-wood-159645.flac",
+  "title": "CHAIR,_WOODEN_SQUEAKS2.wav",
+  "author": "rightpurdy",
+  "source": "https://freesound.org/s/159645/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 6.9224375,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.036000000000000004,
+    "at": 0.07,
+    "end": 0.251,
+    "db": -35.30433882553067
+   },
+   {
+    "start": 0.681,
+    "at": 0.72,
+    "end": 1.02,
+    "db": -22.23117729728026
+   },
+   {
+    "start": 1.306,
+    "at": 1.34,
+    "end": 1.8,
+    "db": -29.757875299395536
+   },
+   {
+    "start": 1.621,
+    "at": 1.655,
+    "end": 1.816,
+    "db": -26.967180424630858
+   },
+   {
+    "start": 1.816,
+    "at": 1.85,
+    "end": 2.15,
+    "db": -33.61751365983243
+   },
+   {
+    "start": 3.801,
+    "at": 3.825,
+    "end": 3.9610000000000003,
+    "db": -26.175554333865023
+   },
+   {
+    "start": 3.9610000000000003,
+    "at": 3.99,
+    "end": 4.181000000000001,
+    "db": -36.0942721198394
+   },
+   {
+    "start": 4.181000000000001,
+    "at": 4.215,
+    "end": 4.515,
+    "db": -22.753393617171405
+   },
+   {
+    "start": 4.621,
+    "at": 4.655,
+    "end": 4.756,
+    "db": -30.447253890691705
+   },
+   {
+    "start": 4.756,
+    "at": 4.805,
+    "end": 5.05,
+    "db": -25.227941994228278
+   },
+   {
+    "start": 5.026000000000001,
+    "at": 5.0600000000000005,
+    "end": 5.36,
+    "db": -34.04772426608854
+   },
+   {
+    "start": 5.416,
+    "at": 5.58,
+    "end": 5.696000000000001,
+    "db": -28.554603058480616
+   },
+   {
+    "start": 5.696000000000001,
+    "at": 5.78,
+    "end": 5.9750000000000005,
+    "db": -25.81428403846358
+   },
+   {
+    "start": 5.971000000000001,
+    "at": 6.005,
+    "end": 6.305,
+    "db": -31.380476738587603
+   }
+  ]
+ },
+ {
+  "id": "door-wood-72676",
+  "kind": "door",
+  "material": "wood",
+  "type": "hit",
+  "tags": [],
+  "file": "door-wood-72676.flac",
+  "title": "small_door_open_close.wav",
+  "author": "j1987",
+  "source": "https://freesound.org/s/72676/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 7.6,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.081,
+    "at": 0.085,
+    "end": 0.385,
+    "db": -29.347124574328696
+   },
+   {
+    "start": 0.421,
+    "at": 0.465,
+    "end": 0.765,
+    "db": -19.083126258396106
+   },
+   {
+    "start": 2.3810000000000002,
+    "at": 2.415,
+    "end": 2.715,
+    "db": -30.87837425218162
+   },
+   {
+    "start": 4.071000000000001,
+    "at": 4.105,
+    "end": 4.251,
+    "db": -26.15543431981626
+   },
+   {
+    "start": 4.251,
+    "at": 4.295,
+    "end": 4.595,
+    "db": -18.871872399375345
+   },
+   {
+    "start": 5.121,
+    "at": 5.155,
+    "end": 5.455,
+    "db": -27.365873950398903
+   },
+   {
+    "start": 6.876,
+    "at": 6.88,
+    "end": 7.0760000000000005,
+    "db": -32.22733216781599
+   },
+   {
+    "start": 7.0760000000000005,
+    "at": 7.115,
+    "end": 7.415,
+    "db": -18.78864252032581
+   }
+  ]
+ },
+ {
+  "id": "footstep-concrete-431902",
+  "kind": "footstep",
+  "material": "concrete",
+  "type": "hit",
+  "tags": [],
+  "file": "footstep-concrete-431902.flac",
+  "title": "Footsteps on concrete",
+  "author": "callumgrgbrrgbrvb",
+  "source": "https://freesound.org/s/431902/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 4.033333333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.121,
+    "at": 1.155,
+    "end": 1.455,
+    "db": -42.57905965116619
+   },
+   {
+    "start": 1.681,
+    "at": 1.71,
+    "end": 2.01,
+    "db": -38.246915202318654
+   },
+   {
+    "start": 2.221,
+    "at": 2.2600000000000002,
+    "end": 2.56,
+    "db": -44.57509670625402
+   },
+   {
+    "start": 2.7560000000000002,
+    "at": 2.82,
+    "end": 3.1199999999999997,
+    "db": -42.95605614892232
+   },
+   {
+    "start": 3.331,
+    "at": 3.365,
+    "end": 3.665,
+    "db": -42.7321675856541
+   }
+  ]
+ },
+ {
+  "id": "footstep-puddle-249911",
+  "kind": "footstep",
+  "material": "puddle",
+  "type": "hit",
+  "tags": [],
+  "file": "footstep-puddle-249911.flac",
+  "title": "footsteps in a water puddle",
+  "author": "hintringer",
+  "source": "https://freesound.org/s/249911/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 9.637666666666666,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.3860000000000001,
+    "at": 1.41,
+    "end": 1.71,
+    "db": -21.109302494029592
+   },
+   {
+    "start": 3.141,
+    "at": 3.1750000000000003,
+    "end": 3.475,
+    "db": -33.26299753639399
+   },
+   {
+    "start": 3.886,
+    "at": 3.92,
+    "end": 4.22,
+    "db": -32.985191893907555
+   },
+   {
+    "start": 4.5760000000000005,
+    "at": 4.61,
+    "end": 4.91,
+    "db": -33.53538240762645
+   },
+   {
+    "start": 5.236000000000001,
+    "at": 5.275,
+    "end": 5.575,
+    "db": -26.92969380618754
+   },
+   {
+    "start": 5.896000000000001,
+    "at": 5.93,
+    "end": 6.051,
+    "db": -30.144291928237024
+   },
+   {
+    "start": 6.556000000000001,
+    "at": 6.59,
+    "end": 6.89,
+    "db": -26.679378120005094
+   }
+  ]
+ },
+ {
+  "id": "footstep-stairs-67145",
+  "kind": "footstep",
+  "material": "stairs",
+  "type": "hit",
+  "tags": [],
+  "file": "footstep-stairs-67145.flac",
+  "title": "footsteps.wav",
+  "author": "jrssandoval",
+  "source": "https://freesound.org/s/67145/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 8.266666666666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.296,
+    "at": 0.31,
+    "end": 0.61,
+    "db": -43.32037524596778
+   },
+   {
+    "start": 0.866,
+    "at": 0.87,
+    "end": 1.17,
+    "db": -44.6468242998975
+   },
+   {
+    "start": 1.3760000000000001,
+    "at": 1.3800000000000001,
+    "end": 1.6800000000000002,
+    "db": -45.361168153643604
+   },
+   {
+    "start": 1.891,
+    "at": 1.93,
+    "end": 2.23,
+    "db": -39.85427458727354
+   },
+   {
+    "start": 2.451,
+    "at": 2.46,
+    "end": 2.76,
+    "db": -33.14487001581209
+   },
+   {
+    "start": 2.991,
+    "at": 2.995,
+    "end": 3.295,
+    "db": -38.2386506614501
+   },
+   {
+    "start": 3.521,
+    "at": 3.525,
+    "end": 3.8249999999999997,
+    "db": -34.55761456314953
+   },
+   {
+    "start": 4.041,
+    "at": 4.045,
+    "end": 4.39,
+    "db": -34.415869660832826
+   },
+   {
+    "start": 4.586,
+    "at": 4.59,
+    "end": 4.89,
+    "db": -33.80107322252031
+   },
+   {
+    "start": 5.0760000000000005,
+    "at": 5.105,
+    "end": 5.405,
+    "db": -40.916852304690316
+   },
+   {
+    "start": 5.626,
+    "at": 5.635,
+    "end": 5.935,
+    "db": -45.41152803207368
+   },
+   {
+    "start": 7.051,
+    "at": 7.055,
+    "end": 7.3549999999999995,
+    "db": -38.74699852100542
+   },
+   {
+    "start": 7.601000000000001,
+    "at": 7.605,
+    "end": 7.905,
+    "db": -39.048969472151974
+   }
+  ]
+ },
+ {
+  "id": "footstep-wet-404472",
+  "kind": "footstep",
+  "material": "wet",
+  "type": "hit",
+  "tags": [],
+  "file": "footstep-wet-404472.flac",
+  "title": "walking on wet road.wav",
+  "author": "Ethanred1",
+  "source": "https://freesound.org/s/404472/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 7.156125,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.341,
+    "at": 0.35000000000000003,
+    "end": 0.65,
+    "db": -26.68476774481483
+   },
+   {
+    "start": 0.861,
+    "at": 0.915,
+    "end": 1.215,
+    "db": -24.8493326456068
+   },
+   {
+    "start": 1.431,
+    "at": 1.435,
+    "end": 1.735,
+    "db": -25.91297662853045
+   },
+   {
+    "start": 1.951,
+    "at": 1.97,
+    "end": 2.27,
+    "db": -24.06142879251046
+   },
+   {
+    "start": 2.431,
+    "at": 2.435,
+    "end": 2.735,
+    "db": -23.08486076418424
+   },
+   {
+    "start": 3.076,
+    "at": 3.08,
+    "end": 3.38,
+    "db": -25.07605182126759
+   },
+   {
+    "start": 3.611,
+    "at": 3.615,
+    "end": 3.761,
+    "db": -26.26712772832328
+   },
+   {
+    "start": 3.761,
+    "at": 3.7800000000000002,
+    "end": 4.08,
+    "db": -24.344908887840205
+   },
+   {
+    "start": 4.156000000000001,
+    "at": 4.165,
+    "end": 4.306000000000001,
+    "db": -27.507360186599747
+   },
+   {
+    "start": 4.706,
+    "at": 4.71,
+    "end": 4.846000000000001,
+    "db": -27.949183822787752
+   },
+   {
+    "start": 5.236000000000001,
+    "at": 5.25,
+    "end": 5.385,
+    "db": -22.801753169704195
+   },
+   {
+    "start": 5.7860000000000005,
+    "at": 5.8500000000000005,
+    "end": 6.15,
+    "db": -24.598492000480693
+   },
+   {
+    "start": 6.276000000000001,
+    "at": 6.28,
+    "end": 6.505,
+    "db": -14.634088487977595
+   },
+   {
+    "start": 6.481000000000001,
+    "at": 6.515000000000001,
+    "end": 6.815,
+    "db": -23.972052743256867
+   },
+   {
+    "start": 6.861000000000001,
+    "at": 6.865,
+    "end": 7.156125,
+    "db": -24.84365807812477
+   }
+  ]
+ },
+ {
+  "id": "footstep-wood-388504",
+  "kind": "footstep",
+  "material": "wood",
+  "type": "hit",
+  "tags": [],
+  "file": "footstep-wood-388504.flac",
+  "title": "Footsteps.wav",
+  "author": "singingmonk02",
+  "source": "https://freesound.org/s/388504/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 6.6,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.086,
+    "at": 0.09,
+    "end": 0.221,
+    "db": -57.52020200492983
+   },
+   {
+    "start": 0.631,
+    "at": 0.64,
+    "end": 0.94,
+    "db": -46.532893461213185
+   },
+   {
+    "start": 1.236,
+    "at": 1.24,
+    "end": 1.54,
+    "db": -51.89059773666794
+   },
+   {
+    "start": 1.746,
+    "at": 1.75,
+    "end": 2.05,
+    "db": -49.77439891473696
+   },
+   {
+    "start": 2.271,
+    "at": 2.285,
+    "end": 2.585,
+    "db": -55.065852577151375
+   },
+   {
+    "start": 2.861,
+    "at": 2.865,
+    "end": 3.165,
+    "db": -51.57721231294114
+   },
+   {
+    "start": 3.356,
+    "at": 3.36,
+    "end": 3.6599999999999997,
+    "db": -55.92472705556219
+   },
+   {
+    "start": 3.936,
+    "at": 3.94,
+    "end": 4.24,
+    "db": -49.77343012373233
+   },
+   {
+    "start": 4.426,
+    "at": 4.43,
+    "end": 4.7299999999999995,
+    "db": -53.04478629401696
+   },
+   {
+    "start": 4.986000000000001,
+    "at": 4.995,
+    "end": 5.295,
+    "db": -52.96054196709861
+   },
+   {
+    "start": 5.486000000000001,
+    "at": 5.5,
+    "end": 5.8,
+    "db": -54.17765405144571
+   },
+   {
+    "start": 5.956,
+    "at": 5.965,
+    "end": 6.121,
+    "db": -51.347755110345894
+   },
+   {
+    "start": 6.121,
+    "at": 6.13,
+    "end": 6.43,
+    "db": -48.89122606619943
+   }
+  ]
+ },
+ {
+  "id": "footstep-wood-405114",
+  "kind": "footstep",
+  "material": "wood",
+  "type": "hit",
+  "tags": [],
+  "file": "footstep-wood-405114.flac",
+  "title": "WoodType_1_Footstep_Sneakers.wav",
+  "author": "monte32",
+  "source": "https://freesound.org/s/405114/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 5.0948125,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.036000000000000004,
+    "at": 0.075,
+    "end": 0.375,
+    "db": -37.500013027244464
+   },
+   {
+    "start": 0.971,
+    "at": 0.99,
+    "end": 1.29,
+    "db": -43.63138011122039
+   },
+   {
+    "start": 2.341,
+    "at": 2.37,
+    "end": 2.67,
+    "db": -37.82126905503239
+   },
+   {
+    "start": 3.466,
+    "at": 3.505,
+    "end": 3.8049999999999997,
+    "db": -38.868401372182284
+   },
+   {
+    "start": 4.526000000000001,
+    "at": 4.5600000000000005,
+    "end": 4.86,
+    "db": -40.09026649559425
+   }
+  ]
+ },
+ {
+  "id": "gutter-427602",
+  "kind": "gutter",
+  "type": "bed",
+  "tags": [],
+  "file": "gutter-427602.flac",
+  "title": "Gutter water spout rain",
+  "author": "michorvath",
+  "source": "https://freesound.org/s/427602/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 22.520458333333334,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 3.25,
+    "at": 3.25,
+    "end": 21.265,
+    "db": -39.67592636063361
+   }
+  ]
+ },
+ {
+  "id": "hammer-wood-125531",
+  "kind": "hammer",
+  "material": "wood",
+  "type": "hit",
+  "tags": [
+   "wood"
+  ],
+  "file": "hammer-wood-125531.flac",
+  "title": "hammering.L.wav",
+  "author": "krissyeliot",
+  "source": "https://freesound.org/s/125531/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 10.24,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.606,
+    "at": 0.615,
+    "end": 0.915,
+    "db": -8.048990169093788
+   },
+   {
+    "start": 2.001,
+    "at": 2.005,
+    "end": 2.3049999999999997,
+    "db": -8.053119122345251
+   },
+   {
+    "start": 3.4410000000000003,
+    "at": 3.465,
+    "end": 3.7649999999999997,
+    "db": -8.085663298131525
+   },
+   {
+    "start": 5.021000000000001,
+    "at": 5.025,
+    "end": 5.325,
+    "db": -7.520953428194506
+   },
+   {
+    "start": 6.551,
+    "at": 6.555,
+    "end": 6.8549999999999995,
+    "db": -7.660160182049866
+   },
+   {
+    "start": 8.051,
+    "at": 8.055,
+    "end": 8.355,
+    "db": -8.463557774539446
+   },
+   {
+    "start": 9.436,
+    "at": 9.445,
+    "end": 9.745000000000001,
+    "db": -7.4231347397088685
+   }
+  ]
+ },
+ {
+  "id": "knock-door-52290",
+  "kind": "knock",
+  "material": "door",
+  "type": "hit",
+  "tags": [],
+  "file": "knock-door-52290.flac",
+  "title": "door knock.wav",
+  "author": "XxBirdoxX",
+  "source": "https://freesound.org/s/52290/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.9040416666666666,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.086,
+    "at": 0.09,
+    "end": 0.361,
+    "db": -29.05449993278465
+   },
+   {
+    "start": 0.361,
+    "at": 0.365,
+    "end": 0.665,
+    "db": -30.920446480421703
+   },
+   {
+    "start": 0.676,
+    "at": 0.68,
+    "end": 0.98,
+    "db": -28.243564436525574
+   },
+   {
+    "start": 0.981,
+    "at": 0.99,
+    "end": 1.29,
+    "db": -25.963331760287886
+   },
+   {
+    "start": 1.306,
+    "at": 1.31,
+    "end": 1.61,
+    "db": -28.550738228833872
+   }
+  ]
+ },
+ {
+  "id": "phone-vibrate-table-83704",
+  "kind": "phone-vibrate",
+  "material": "table",
+  "type": "hit",
+  "tags": [],
+  "file": "phone-vibrate-table-83704.flac",
+  "title": "vibrating phone on table.wav",
+  "author": "GallerShades",
+  "source": "https://freesound.org/s/83704/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.6254166666666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.391,
+    "at": 0.435,
+    "end": 0.805,
+    "db": -45.80766412956102
+   }
+  ]
+ },
+ {
+  "id": "piano-68437",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68437.flac",
+  "title": "Piano A.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68437/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.31,
+    "at": 0.33,
+    "end": 1.5405,
+    "db": -17.22066636406239
+   }
+  ],
+  "hz": 444.13
+ },
+ {
+  "id": "piano-68438",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68438.flac",
+  "title": "Piano B.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68438/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.33,
+    "at": 0.35000000000000003,
+    "end": 1.5405,
+    "db": -17.09465932480009
+   }
+  ],
+  "hz": 498.46
+ },
+ {
+  "id": "piano-68439",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68439.flac",
+  "title": "Piano Bb.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68439/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.325,
+    "at": 0.34500000000000003,
+    "end": 1.5405,
+    "db": -17.298981743082127
+   }
+  ],
+  "hz": 470.55
+ },
+ {
+  "id": "piano-68440",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68440.flac",
+  "title": "Piano C#.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68440/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.36,
+    "at": 0.38,
+    "end": 1.5405,
+    "db": -17.076127197850855
+   }
+  ],
+  "hz": 559.5
+ },
+ {
+  "id": "piano-68444",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68444.flac",
+  "title": "Piano Eb.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68444/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.475,
+    "at": 0.495,
+    "end": 1.5405,
+    "db": -17.071668130408607
+   }
+  ],
+  "hz": 628.52
+ },
+ {
+  "id": "piano-68445",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68445.flac",
+  "title": "Piano F#.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68445/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.505,
+    "at": 0.525,
+    "end": 1.5405,
+    "db": -17.00607898726349
+   }
+  ],
+  "hz": 747.86
+ },
+ {
+  "id": "piano-68446",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68446.flac",
+  "title": "Piano F.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68446/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.5405,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.415,
+    "at": 0.435,
+    "end": 1.5405,
+    "db": -16.942478597755645
+   }
+  ],
+  "hz": 705.2
+ },
+ {
+  "id": "piano-68448",
+  "kind": "piano",
+  "type": "tone",
+  "tags": [],
+  "file": "piano-68448.flac",
+  "title": "Piano G.wav",
+  "author": "pinkyfinger",
+  "source": "https://freesound.org/s/68448/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.55575,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.43,
+    "at": 0.45,
+    "end": 1.55575,
+    "db": -16.956763079790875
+   }
+  ],
+  "hz": 791.99
+ },
+ {
+  "id": "plank-knock-13978",
+  "kind": "plank",
+  "material": "knock",
+  "type": "hit",
+  "tags": [
+   "wood"
+  ],
+  "file": "plank-knock-13978.flac",
+  "title": "26.wav",
+  "author": "adcbicycle",
+  "source": "https://freesound.org/s/13978/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 0.5616458333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0,
+    "at": 0.005,
+    "end": 0.305,
+    "db": -13.709910515924456
+   }
+  ]
+ },
+ {
+  "id": "plank-place-349266",
+  "kind": "plank",
+  "material": "place",
+  "type": "hit",
+  "tags": [
+   "wood"
+  ],
+  "file": "plank-place-349266.flac",
+  "title": "Clatter wood_01.wav",
+  "author": "Adam_N",
+  "source": "https://freesound.org/s/349266/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.1203333333333334,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.361,
+    "at": 0.4,
+    "end": 0.7,
+    "db": -11.609637443280064
+   }
+  ]
+ },
+ {
+  "id": "plank-pull-104006",
+  "kind": "plank",
+  "material": "pull",
+  "type": "hit",
+  "tags": [
+   "wood"
+  ],
+  "file": "plank-pull-104006.flac",
+  "title": "Wood_Scrape_Soft_Close.aif",
+  "author": "RutgerMuller",
+  "source": "https://freesound.org/s/104006/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 1.3800833333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.111,
+    "at": 0.17500000000000002,
+    "end": 0.475,
+    "db": -44.45545169565017
+   },
+   {
+    "start": 0.716,
+    "at": 0.8,
+    "end": 1.335,
+    "db": -38.90067552725088
+   },
+   {
+    "start": 1.1460000000000001,
+    "at": 1.205,
+    "end": 1.3800833333333333,
+    "db": -36.65717205716326
+   }
+  ]
+ },
+ {
+  "id": "rain-city-395937",
+  "kind": "rain",
+  "material": "city",
+  "type": "bed",
+  "tags": [],
+  "file": "rain-city-395937.flac",
+  "title": "rain01.wav",
+  "author": "BlindRainGames",
+  "source": "https://freesound.org/s/395937/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 30,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 4,
+    "at": 4,
+    "end": 24,
+    "db": -36.309425402368205
+   }
+  ]
+ },
+ {
+  "id": "rain-street-50057",
+  "kind": "rain",
+  "material": "street",
+  "type": "bed",
+  "tags": [],
+  "file": "rain-street-50057.flac",
+  "title": "rain_session_11sec_2006.wav",
+  "author": "vibe_crc",
+  "source": "https://freesound.org/s/50057/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 11.060625,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.75,
+    "at": 1.75,
+    "end": 10.6,
+    "db": -43.97779554126737
+   }
+  ]
+ },
+ {
+  "id": "rain-umbrella-348024",
+  "kind": "rain",
+  "material": "umbrella",
+  "type": "bed",
+  "tags": [
+   "canvas"
+  ],
+  "file": "rain-umbrella-348024.flac",
+  "title": "Rain on Canvas 01.wav",
+  "author": "mikala_oidua",
+  "source": "https://freesound.org/s/348024/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 7.215625,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.75,
+    "at": 0.75,
+    "end": 6.75,
+    "db": -37.94860922247105
+   }
+  ]
+ },
+ {
+  "id": "rain-umbrella-84682",
+  "kind": "rain",
+  "material": "umbrella",
+  "type": "bed",
+  "tags": [],
+  "file": "rain-umbrella-84682.flac",
+  "title": "outside-rain-medium-umbrella1.wav",
+  "author": "tomc1985",
+  "source": "https://freesound.org/s/84682/",
+  "license": "CC BY 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by/3.0/",
+  "attribution": true,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 10.91075,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.75,
+    "at": 0.75,
+    "end": 9.48,
+    "db": -44.3616757122948
+   }
+  ]
+ },
+ {
+  "id": "sit-leather-151892",
+  "kind": "sit",
+  "material": "leather",
+  "type": "hit",
+  "tags": [],
+  "file": "sit-leather-151892.flac",
+  "title": "Sitting down in chair.aif",
+  "author": "carroll27",
+  "source": "https://freesound.org/s/151892/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 3.1203958333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.556,
+    "at": 1.57,
+    "end": 1.701,
+    "db": -60.18152516562906
+   },
+   {
+    "start": 1.701,
+    "at": 1.71,
+    "end": 1.8960000000000001,
+    "db": -63.249463270489095
+   },
+   {
+    "start": 1.8960000000000001,
+    "at": 1.905,
+    "end": 2.071,
+    "db": -57.599719569245316
+   },
+   {
+    "start": 2.071,
+    "at": 2.195,
+    "end": 2.4949999999999997,
+    "db": -62.64259259270723
+   }
+  ]
+ },
+ {
+  "id": "switch-lamp-202909",
+  "kind": "switch",
+  "material": "lamp",
+  "type": "hit",
+  "tags": [],
+  "file": "switch-lamp-202909.flac",
+  "title": "Flat Button Clicks",
+  "author": "Phil25",
+  "source": "https://freesound.org/s/202909/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 9.829583333333334,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.416,
+    "at": 0.44,
+    "end": 0.74,
+    "db": -40.24381915619412
+   },
+   {
+    "start": 2.161,
+    "at": 2.19,
+    "end": 2.4899999999999998,
+    "db": -39.9525907329899
+   },
+   {
+    "start": 4.041,
+    "at": 4.065,
+    "end": 4.191000000000001,
+    "db": -39.84271694171262
+   },
+   {
+    "start": 4.191000000000001,
+    "at": 4.205,
+    "end": 4.505,
+    "db": -40.49260674757815
+   },
+   {
+    "start": 5.806000000000001,
+    "at": 5.83,
+    "end": 5.9510000000000005,
+    "db": -41.25529166152624
+   },
+   {
+    "start": 5.9510000000000005,
+    "at": 5.97,
+    "end": 6.27,
+    "db": -41.76732638942408
+   },
+   {
+    "start": 7.611000000000001,
+    "at": 7.63,
+    "end": 7.781000000000001,
+    "db": -43.366708704693266
+   },
+   {
+    "start": 7.781000000000001,
+    "at": 7.8,
+    "end": 8.1,
+    "db": -39.515275699274206
+   },
+   {
+    "start": 9.431000000000001,
+    "at": 9.450000000000001,
+    "end": 9.571000000000002,
+    "db": -42.64418656196845
+   },
+   {
+    "start": 9.571000000000002,
+    "at": 9.595,
+    "end": 9.829583333333334,
+    "db": -39.782573134945544
+   }
+  ]
+ },
+ {
+  "id": "switch-lighter-242866",
+  "kind": "switch",
+  "material": "lighter",
+  "type": "hit",
+  "tags": [],
+  "file": "switch-lighter-242866.flac",
+  "title": "click.wav",
+  "author": "Reitanna",
+  "source": "https://freesound.org/s/242866/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 0.3251041666666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.096,
+    "at": 0.13,
+    "end": 0.3251041666666667,
+    "db": -17.54750886082896
+   }
+  ]
+ },
+ {
+  "id": "thunder-37299",
+  "kind": "thunder",
+  "type": "hit",
+  "tags": [
+   "storm"
+  ],
+  "file": "thunder-37299.flac",
+  "title": "Thunder.wav",
+  "author": "Xythe",
+  "source": "https://freesound.org/s/37299/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-24",
+  "seconds": 22.6255625,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.326,
+    "at": 0.37,
+    "end": 1.06,
+    "db": -14.74928385525246
+   },
+   {
+    "start": 1.306,
+    "at": 1.44,
+    "end": 2.04,
+    "db": -24.70097891939332
+   },
+   {
+    "start": 1.941,
+    "at": 2.065,
+    "end": 2.6750000000000003,
+    "db": -27.652470757584776
+   },
+   {
+    "start": 5.6610000000000005,
+    "at": 5.735,
+    "end": 6.3950000000000005,
+    "db": -25.99932483485448
+   },
+   {
+    "start": 6.051,
+    "at": 6.175,
+    "end": 6.785,
+    "db": -27.644262020921815
+   },
+   {
+    "start": 6.481000000000001,
+    "at": 6.515000000000001,
+    "end": 7.135,
+    "db": -26.98180550600878
+   }
+  ]
+ }
+]

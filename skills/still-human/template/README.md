@@ -1,0 +1,17 @@
+# Still Human
+
+Cinematic 3D stickman shorts: Remotion + Three.js. Needs Node 22.18+ and ffmpeg.
+
+```
+npm install
+npm run check                   types and frame-by-frame physical checks
+npm run render planks board     storyboard page: script and one picture per beat
+npm run render planks animatic  small version of the whole film with sound
+npm run render pilot keys       contact sheet of key moments
+npm run render pilot preview    540x960 with sound
+npm run render pilot final      1080x1920 + technical report
+npm run studio                  live preview in the browser
+```
+Results go to `out/`. Episodes are in `src/episodes/` (`pilot`: single shot, `puddle`: comparison, `planks`: story to start from (script, characters who age, steps, rain, several shots), `yes`: one camera, objects and bubbles, script set aside, `answer`: several shots, script set aside).
+
+All models are code. Sound is made of real recordings from a local library (`node scripts/sounds.ts list`), whose sources and licences are in its `library.json`; `out/<episode>-credits.txt` lists those used and any required attribution. The library is in the `still-human` skill folder, or wherever `STILL_HUMAN_SOUNDS` points. Fonts (Barlow Condensed, Inter, Manrope, IBM Plex Mono) are under the SIL Open Font License. Remotion is free for individuals and small teams; larger companies need a licence (https://remotion.dev/license).

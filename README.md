@@ -1,0 +1,62 @@
+# Still Human: stickman film skills for Claude Code
+
+Three [Claude Code](https://claude.com/claude-code) skills that turn an idea into a finished vertical short: story, 3D stickman animation, on-screen text, recorded sound effects and rendered MP4.
+
+[![The Planks](examples/the-planks.jpg)](examples/the-planks.mp4)
+
+**[Watch "The Planks" (45 s, 1080x1920, sound on)](examples/the-planks.mp4)**: to help his son reach his dream, a father gives his whole house, plank by plank, and says nothing.
+
+## The skills
+
+| Skill | What it does |
+|---|---|
+| [`still-human`](skills/still-human/SKILL.md) | Writes, animates, adds sound to, checks and renders the film (Remotion + Three.js engine and sound library included) |
+| [`video-brief`](skills/video-brief/SKILL.md) | Asks the few questions that matter before a video is made |
+| [`video-rea`](skills/video-rea/SKILL.md) | Analyses a video you like and turns it into a reusable recipe and an original idea |
+
+## Install
+
+Copy the three folders of `skills/` into your Claude Code skills folder, then open a new session.
+
+macOS / Linux / Git Bash:
+```bash
+git clone https://github.com/jer27-kbs/still-human-skills.git
+mkdir -p ~/.claude/skills && cp -r still-human-skills/skills/* ~/.claude/skills/
+```
+Windows PowerShell:
+```powershell
+git clone https://github.com/jer27-kbs/still-human-skills.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force still-human-skills\skills\* "$HOME\.claude\skills\"
+```
+Needs Node 22.18+ and ffmpeg. `video-rea` also needs Python with Pillow and numpy.
+
+## Use
+
+```
+/still-human make a 45-second film about a grandfather who learns to read for his grandson
+```
+From a video you like: `/video-rea <file>`, then `/video-brief`, then `/still-human`.
+
+## Examples
+
+| Video | What it is |
+|---|---|
+| [The Planks](examples/the-planks.mp4) | Finished film, 45 s ([sound credits](examples/the-planks-credits.txt)) |
+| [Pilot](examples/pilot.mp4) | First test shot, 8 s, 1080x1920 |
+| [Yes](examples/yes-draft.mp4) | Small draft, 21 s |
+| [The Answer](examples/the-answer-draft.mp4) | Small draft, 28 s, set aside because its first viewer did not understand it |
+| [Puddle](examples/puddle-draft.mp4) | Small draft, 8 s |
+
+Their source code is in [`skills/still-human/template/src/episodes`](skills/still-human/template/src/episodes).
+
+## Reference analyses
+
+What was learned from videos made by others, with what was taken and what was left to their authors: [four short videos (French)](docs/rea-four-references.fr.md), [the bike video](docs/rea-bike-reference.md). The videos themselves are not included, because they belong to their authors.
+
+## Credits and licences
+
+- Sounds: Freesound recordings, all CC0 except `rain-umbrella-84682.flac`: "outside-rain-medium-umbrella1.wav" by tomc1985, https://freesound.org/s/84682/, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), converted to FLAC. Every source is listed in [`library.json`](skills/still-human/sounds/library.json).
+- Fonts: SIL Open Font License, installed through npm.
+- Remotion is free for individuals and small teams; larger companies need [a licence](https://remotion.dev/license).
+- No licence has been chosen yet for the skills, the code and the films.
