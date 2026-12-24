@@ -59,4 +59,4 @@ What was learned from videos made by others, with what was taken and what was le
 - Sounds: Freesound recordings, all CC0 except `rain-umbrella-84682.flac`: "outside-rain-medium-umbrella1.wav" by tomc1985, https://freesound.org/s/84682/, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), converted to FLAC. Every source is listed in [`library.json`](skills/still-human/sounds/library.json).
 - Fonts: SIL Open Font License, installed through npm.
 - Remotion is free for individuals and small teams; larger companies need [a licence](https://remotion.dev/license).
-- No licence has been chosen yet for the skills, the code and the films.
+- The skills, code, documents and example films are under the [MIT licence](LICENSE). The sound recordings, fonts and npm packages keep their own licences, listed above.
