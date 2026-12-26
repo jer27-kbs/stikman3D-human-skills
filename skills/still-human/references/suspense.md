@@ -2,7 +2,7 @@
 
 Clarity makes people follow, stakes make them care, touching moments make them love someone. This file makes them **hold their breath**. Lesson paid for: in the third version of "The Planks" the son climbed without a single accident. The client: "on the way up he must meet a difficulty and get up again, like the professionals do". A hero for whom everything works is not admired, and nobody waits for the end.
 
-## The line to follow (every new story, unless the user refuses it)
+## The line to follow (every new story, unless the user refuses it or its form does not need it: say why in `craft.without.struggle`)
 
 | Part of the film | What happens | In "The Planks" (45 s) | Question left open |
 |---|---|---|---|
@@ -21,9 +21,9 @@ The percentages come from this one film: use them as a starting point, not a law
 1. **Believe in the victory first.** The fall hurts in proportion to how close they were. Show the hand and the goal in the same picture just before.
 2. **The setback has a cause we can see** (wet wood, a storm, a rival, their own mistake), never bad luck out of nowhere.
 3. **Hold the low point.** One second at least without music or gesture, the goal small and far in the same frame. Then one human sign: a hand that closes on a relic, eyes that go up.
-4. **They get up for someone**, not because they are strong. The reason was planted in the first seconds (promise, scarf, name). Two to four words are enough.
+4. **They get up for someone**, not because they are strong. The reason was planted in the first seconds (promise, scarf, name). A gesture that repeats the promise is best; otherwise two to four words, never an explanation of the decision.
 5. **Getting up is work**: hands, one knee, a breath, up. Show all of it; it is the picture people admire.
-6. **Repeat the shot.** The second try uses the same place and the same camera as the first, so that the difference is understood at once.
+6. **Repeat the shot, change the act.** The second try uses the same place and the same camera as the first, so that the difference is understood at once. If only the result differs, it is a second lap: give it a new risk, price, knowledge or intention, and let the danger last until the act is done (`scene-design.md`, 2 and 3).
 7. **Someone else pays, and we know it before the hero does.** Best in the same picture: he stands up in front, his father repairs the step behind his back.
 8. **One ordeal, told fully.** In 45 s two falls are two halves of nothing.
 9. Every stage answers one question and opens the next. If a beat opens none, cut it.

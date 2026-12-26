@@ -5,6 +5,9 @@
   "scripts": {
     "studio": "remotion studio",
     "check": "tsc --noEmit && node scripts/check.ts",
+    "story": "node scripts/storyboard.ts",
+    "look": "node scripts/look.ts",
+    "test": "node scripts/regress.ts",
     "audio": "node scripts/audio.ts",
     "render": "node scripts/render.ts"
   },

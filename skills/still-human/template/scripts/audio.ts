@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { interleave, SR } from '../src/engine/audio/library.ts';
 import { mix, rms } from '../src/engine/audio/mixer.ts';
 import { TRACKS } from '../src/engine/audio/scene.ts';
+import { reviewSilences } from '../src/engine/audio/silence.ts';
 import { FPS } from '../src/engine/episode.ts';
 import { timings } from '../src/episodes/index.ts';
 
@@ -22,6 +23,7 @@ for (const k of TRACKS) {
   ff([...raw, '-c:a', 'pcm_s24le', `${dir}/${k}.wav`], interleave(s));
   for (const c of [0, 1]) for (let i = 0; i < N; i++) sum[c][i] += s[c][i];
 }
+const quiet = reviewSilences(sum, ep.story?.craft?.silences ?? [], placed, SR);
 // Master: rumble off, light glue, then one constant gain to -16 LUFS so the dynamics stay natural, with a safety ceiling.
 const glue = 'highpass=f=28,acompressor=threshold=-20dB:ratio=1.6:attack=25:release=250:knee=6', all = interleave(sum);
 const measured = ff([...raw, '-af', `${glue},ebur128=peak=true`, '-f', 'null', '-'], all), summary = measured.slice(measured.lastIndexOf('Summary:')), I = Number(summary.match(/I:\s+(-?[\d.]+)/)![1]), top = Number(summary.match(/Peak:\s+(-?[\d.]+)/)![1]);
@@ -38,7 +40,8 @@ const sync = placed.filter((p) => p.cause.endsWith('lands')).filter((p, i, a) =>
   return { at: p.at, soundMs: +((on - p.at) * 1000).toFixed(1), frames: +((on - p.at) * FPS).toFixed(2) };
 });
 function amp2(a: number, b: number) { let s = 0; for (let i = a; i < b; i++) s += stems.foley[0][i] ** 2 + stems.foley[1][i] ** 2; return Math.sqrt(s / (b - a || 1)); }
-writeFileSync(`out/${id}-audio.json`, JSON.stringify({ stemsRmsDb: levels, detected: hits.length, sync, worstSyncFrames: Math.max(0, ...sync.map((s) => Math.abs(s.frames))), generatedSounds: used.filter((s) => s.origin === 'generated').map((s) => s.id), placed }, null, 1));
+writeFileSync(`out/${id}-audio.json`, JSON.stringify({ stemsRmsDb: levels, detected: hits.length, sync, worstSyncFrames: Math.max(0, ...sync.map((s) => Math.abs(s.frames))), silences: quiet, generatedSounds: used.filter((s) => s.origin === 'generated').map((s) => s.id), placed }, null, 1));
 const line = (s: (typeof used)[number]) => `"${s.title}" by ${s.author} - ${s.source} - ${s.license}`, need = used.filter((s) => s.attribution);
-writeFileSync(`out/${id}-credits.txt`, `${need.length ? `REQUIRED in the video description:\n${need.map(line).join('\n')}\n\n` : 'No attribution required.\n\n'}All sounds used:\n${used.map(line).join('\n')}\n`);
+writeFileSync(`out/${id}-credits.txt`, `${ep.audio.score ? `Music: "${ep.audio.score.title}", supplied by the user. Its rights were not checked: make sure you may publish it.\n\n` : ''}${need.length ? `REQUIRED in the video description:\n${need.map(line).join('\n')}\n\n` : 'No attribution required.\n\n'}All sounds used:\n${used.map(line).join('\n')}\n`);
 console.log(`peaks trimmed by ${trim.toFixed(1)} dB${gain < wanted ? `; film left about ${(wanted - gain).toFixed(1)} dB under -16 LUFS to keep impacts natural` : ''}\nout/${id}.wav: ${hits.length} events found in the animation, ${placed.length} sounds placed, ${used.length} recordings\nstems (dB RMS): ${JSON.stringify(levels)}\nworst step sync: ${Math.max(0, ...sync.map((s) => Math.abs(s.frames)))} frame\n${need.length ? `ATTRIBUTION REQUIRED: see out/${id}-credits.txt` : 'no attribution required'}`);
+for (const q of quiet) console.log(q.problem ? `LOOK ${q.problem}` : `ok   silence at ${q.at.toFixed(1)}s: ${q.drop} dB quieter than just before`);

@@ -3,7 +3,7 @@ import { FPS } from '../src/engine/episode.ts';
 import { BODY, len, solve, sub, toWorld } from '../src/engine/rig.ts';
 import type { V3 } from '../src/engine/ease.ts';
 import { choose } from '../src/engine/audio/mixer.ts';
-import { faceGap, MOODS } from '../src/engine/face.ts';
+import { faceGap, looksAngry, MOODS } from '../src/engine/face.ts';
 import { reviewStory } from '../src/engine/story.ts';
 import { project, reviewText } from '../src/engine/type/cues.ts';
 import { timings } from '../src/episodes/index.ts';
@@ -43,6 +43,8 @@ for (const id of ids) {
     for (const c of e.contacts?.(t) ?? []) if (t >= c.from && t <= c.to && len(sub(c.a, c.b)) > 0.015) note(`contact lost: ${c.name} (m)`, len(sub(c.a, c.b)), t);
   }
   const extra = reviewText(e.text ?? [], e.duration).map((m) => `text: ${m}`);
+  if (e.story?.approved && !e.story.craft) console.log(`note ${id}: approved ${e.story.approved}, before the craft and colour checks existed: they were not run`);
+  else if (e.story?.approved) console.log(`note ${id}: approved ${e.story.approved}, before the smile check existed: it was not run`);
   if (e.story?.shelved) console.log(`note ${id}: script set aside (${e.story.shelved})`);
   else if (e.story) extra.push(...reviewStory(e.story, e.duration, e.text).map((m) => `story: ${m}`));
   else console.log(`note ${id}: no beat sheet (story), structure not checked`);
@@ -78,6 +80,15 @@ for (const id of ids) {
     if (moved < 0.05) extra.push(`${label}: the body does not react (${(moved * 100).toFixed(0)} cm)`);
     if (e.view && turned < 0.35) extra.push(`${label}: the face is turned away from the camera`);
     if (e.view && px < (['cry', 'joy', 'shock', 'happyTears', 'brave'].includes(r.mood) ? 110 : 64)) extra.push(`${label}: the head is only ${px.toFixed(0)} px high: bring the camera closer`);
+  }
+  if (e.faces && e.view && !e.story?.approved && !e.story?.shelved) for (const who of Object.keys(e.faces(0))) {
+    let n = 0, first = 0;
+    for (let f = 0; f < e.duration * FPS; f += 3) {
+      const t = f / FPS, a = e.actors(t)[who], face = e.faces(t)[who]; if (!a || !face) continue;
+      const k = e.scale?.(t)[who] ?? 1, p = a.pose, h = toWorld(a, solve(p).head).map((v) => v * k) as V3, d = sub(e.view(t).pos, h), side = Math.cos(a.yaw + p.twist + p.headYaw - Math.atan2(d[0], d[2])), px = (2 * BODY.head * k * 1920) / (2 * len(d) * Math.tan((e.view(t).fov * Math.PI) / 360)); // too small to be read under 110 px
+      if (px > 110 && side > 0.35 && looksAngry(face, Math.atan2(d[1], Math.hypot(d[0], d[2])) + p.lean * 0.5 + p.curl * 0.5 + p.headPitch) && !n++) first = t;
+    }
+    if (n > 3) extra.push(`smile: ${who} is seen from above from ${first.toFixed(1)}s with level brows, which looks angry: use soften(face) from face.ts, or lower the camera (${(n / 10).toFixed(1)}s in all)`);
   }
   for (const spec of new Set([...e.audio.beds, ...(e.audio.shots ?? [])].map((s) => s.sound).concat(e.audio.seat ?? []))) try { choose(spec); } catch (x) { extra.push(`sound: ${(x as Error).message.split('\n')[0]}`); }
   console.log(`${worst.size + extra.length ? 'FAIL' : 'PASS'} ${id}: ${Math.round(e.duration * FPS)} frames`);

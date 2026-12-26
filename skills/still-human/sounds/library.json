@@ -345,6 +345,148 @@
   ]
  },
  {
+  "id": "cat-hiss-146961",
+  "kind": "cat",
+  "material": "hiss",
+  "type": "hit",
+  "tags": [],
+  "file": "cat-hiss-146961.flac",
+  "title": "catHisses3.wav",
+  "author": "Zabuhailo",
+  "source": "https://freesound.org/s/146961/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 2.1420208333333335,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.301,
+    "at": 0.315,
+    "end": 1.0150000000000001,
+    "db": -43.15725074638141
+   },
+   {
+    "start": 0.711,
+    "at": 0.8200000000000001,
+    "end": 1.445,
+    "db": -30.802534822400037
+   },
+   {
+    "start": 1.516,
+    "at": 1.55,
+    "end": 1.85,
+    "db": -42.98828840248632
+   }
+  ]
+ },
+ {
+  "id": "cat-hiss-146962",
+  "kind": "cat",
+  "material": "hiss",
+  "type": "hit",
+  "tags": [],
+  "file": "cat-hiss-146962.flac",
+  "title": "catHisses2.wav",
+  "author": "Zabuhailo",
+  "source": "https://freesound.org/s/146962/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 1.9906875,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.206,
+    "at": 0.34500000000000003,
+    "end": 0.9400000000000001,
+    "db": -35.3491267728312
+   }
+  ]
+ },
+ {
+  "id": "cat-mew-16940",
+  "kind": "cat",
+  "material": "mew",
+  "type": "hit",
+  "tags": [],
+  "file": "cat-mew-16940.flac",
+  "title": "cat (Betty McDaniels 3).wav",
+  "author": "cognito perceptu",
+  "source": "https://freesound.org/s/16940/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 0.5914583333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.11599999999999999,
+    "at": 0.15,
+    "end": 0.44999999999999996,
+    "db": -20.419872427322602
+   }
+  ]
+ },
+ {
+  "id": "cat-mew-64005",
+  "kind": "cat",
+  "material": "mew",
+  "type": "hit",
+  "tags": [],
+  "file": "cat-mew-64005.flac",
+  "title": "kitten10.wav",
+  "author": "Department64",
+  "source": "https://freesound.org/s/64005/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 0.6483958333333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.031000000000000003,
+    "at": 0.095,
+    "end": 0.47500000000000003,
+    "db": -14.412600647036797
+   }
+  ]
+ },
+ {
+  "id": "cat-purr-86756",
+  "kind": "cat",
+  "material": "purr",
+  "type": "bed",
+  "tags": [],
+  "file": "cat-purr-86756.flac",
+  "title": "purring cat.wav",
+  "author": "skyn production",
+  "source": "https://freesound.org/s/86756/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 19.609270833333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 3.75,
+    "at": 3.75,
+    "end": 19.435,
+    "db": -27.82617217115088
+   }
+  ]
+ },
+ {
   "id": "cello-257749",
   "kind": "cello",
   "type": "tone",
@@ -964,6 +1106,76 @@
     "at": 6.005,
     "end": 6.305,
     "db": -31.380476738587603
+   }
+  ]
+ },
+ {
+  "id": "door-creak-104525",
+  "kind": "door",
+  "material": "creak",
+  "type": "hit",
+  "tags": [],
+  "file": "door-creak-104525.flac",
+  "title": "Door_Close_Long_Sqeuak_01.wav",
+  "author": "skyumori",
+  "source": "https://freesound.org/s/104525/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 2,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0.221,
+    "at": 0.245,
+    "end": 0.5449999999999999,
+    "db": -31.7001340162792
+   },
+   {
+    "start": 1.366,
+    "at": 1.375,
+    "end": 1.715,
+    "db": -20.41169239243683
+   },
+   {
+    "start": 1.661,
+    "at": 1.695,
+    "end": 1.995,
+    "db": -24.897486816615157
+   }
+  ]
+ },
+ {
+  "id": "door-slam-62327",
+  "kind": "door",
+  "material": "slam",
+  "type": "hit",
+  "tags": [],
+  "file": "door-slam-62327.flac",
+  "title": "Door slam.wav",
+  "author": "bsumusictech",
+  "source": "https://freesound.org/s/62327/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 4.607729166666667,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 2.656,
+    "at": 2.805,
+    "end": 3.031,
+    "db": -27.08456700465932
+   },
+   {
+    "start": 3.031,
+    "at": 3.0700000000000003,
+    "end": 3.375,
+    "db": -35.379331132411735
    }
   ]
  },
@@ -1999,6 +2211,32 @@
   ]
  },
  {
+  "id": "rain-roof-232731",
+  "kind": "rain",
+  "material": "roof",
+  "type": "bed",
+  "tags": [],
+  "file": "rain-roof-232731.flac",
+  "title": "Rain Indoor Cabin (loop)",
+  "author": "PhilllChabbb",
+  "source": "https://freesound.org/s/232731/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 16.285520833333333,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 0,
+    "at": 0,
+    "end": 13.030000000000001,
+    "db": -47.51889569865889
+   }
+  ]
+ },
+ {
   "id": "rain-street-50057",
   "kind": "rain",
   "material": "street",
@@ -2282,6 +2520,32 @@
     "at": 6.515000000000001,
     "end": 7.135,
     "db": -26.98180550600878
+   }
+  ]
+ },
+ {
+  "id": "wind-chimney-26189",
+  "kind": "wind",
+  "material": "chimney",
+  "type": "bed",
+  "tags": [],
+  "file": "wind-chimney-26189.flac",
+  "title": "chimney wind 1.wav",
+  "author": "Walter_Odington",
+  "source": "https://freesound.org/s/26189/",
+  "license": "CC0 1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": false,
+  "origin": "recorded",
+  "added": "2026-12-25",
+  "seconds": 9.5,
+  "channels": 1,
+  "takes": [
+   {
+    "start": 1.5,
+    "at": 1.5,
+    "end": 9.1,
+    "db": -41.48465803052411
    }
   ]
  }

@@ -27,6 +27,8 @@ Cut when the viewer needs something this shot cannot give: a face, what it looks
 ## Camera
 - Start with a three-quarter view, `fov` 30-42, height 1.3-1.6 m, 4-6 m away. 9:16 is narrow: about 1.7 m wide at 4.7 m with `fov` 36.
 - Each movement has a reason: follow a body, reveal, come closer to a thought, let go. Otherwise do not move, or push in so slowly that it is not noticed.
+- **Stillness makes movement count.** Before a strong gesture, the camera and the others stop; after it, one breath. If everything moves, nothing is important.
+- The gesture that decides the story gets its own close-up (fingers, a foot, a key), at both tries, in the same framing.
 - Every light has a visible source; neutral fill (`#CBD8EC`) so ivory stays ivory; cool rim behind.
 
 ## In code

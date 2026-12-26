@@ -1,8 +1,11 @@
 // The script as data: written before the animation, read by `npm run check` and turned into a storyboard.
+import { reviewCraft, type Craft } from './craft.ts';
 import type { Mood } from './face.ts';
 import type { TextCue } from './type/cues.ts';
 
 export type Purpose = 'inform' | 'context' | 'curiosity' | 'attachment' | 'stakes' | 'challenge' | 'plant' | 'payoff' | 'breathe';
+/** kind, x and y of its centre and height, all 0..1 of the frame, colour role or #RRGGBB, lean in degrees. */
+export type Mark = ['figure' | 'sit' | 'hand' | 'disc' | 'box' | 'shade' | 'cloth' | 'cat', number, number, number, string?, number?];
 export type Beat = {
   from: number; to: number;
   /** Framing and camera. */ shot: string;
@@ -16,6 +19,9 @@ export type Beat = {
   /** The cause or the obstacle, in words. */ because: string;
   /** Honest guess at why someone would leave here. */ weakness: string;
   /** Time of the storyboard picture (default: middle of the beat). */ still?: number;
+  /** The person in this shot: what they want now, their state before and after, the one thing we look at, why we leave ('same shot' when there is no cut). */
+  play?: { wants: string; from: string; to: string; eye: string; cut: string };
+  /** Drawing for the paper storyboard, before any 3D (see scripts/storyboard.ts). */ sketch?: Mark[];
 };
 /** Can someone who knows nothing follow it? Written before the beats. */
 export type Clarity = {
@@ -49,6 +55,8 @@ export type Story = {
   /** Every important event, with the reaction of everyone it touches. */ reactions?: Reaction[];
   clarity?: Clarity; heart?: Heart; struggle?: Struggle; /** Longest duration allowed, 45 s unless the user asks for more. */ limit?: number;
   /** Why this script was set aside. The check then reports it instead of judging it. */ shelved?: string;
+  /** Date the user approved the finished film, when it was made before the craft block existed. The newer rules are then not applied to it (a craft block, when there is one, is still checked). */ approved?: string;
+  craft?: Craft;
   title: string; insight: string; premise: string; goal: string; stakes: string;
   hooks: { image: string; question: string; verdict: string }[]; /** Index of the chosen hook. */ chosen: number;
   /** The question the opening asks, and its answers. */ promise: string;
@@ -72,7 +80,7 @@ export function reviewStory(s: Story, duration: number, text: TextCue[] = []): s
   }
   const g = s.struggle, limit = s.limit ?? 45;
   if (duration > limit) out.push(`the film lasts ${duration.toFixed(1)}s, ${limit}s at most: cut whole stretches first, then speed (engine/edit.ts)`);
-  if (!g) out.push('struggle: no ordeal: he tries, falls, gets up, wins. Without a fall there is no suspense and nobody to admire');
+  if (!g) { if (empty(s.craft?.without?.struggle)) out.push('struggle: no ordeal: he tries, falls, gets up, wins. Without a fall there is no suspense and nobody to admire (or say in craft.without.struggle what holds the attention instead)'); }
   else {
     const order = [['attempt', g.attempt], ['setback', g.setback], ['low', g.low], ['reason', g.reason], ['rise', g.rise], ['win', g.win]] as const;
     order.forEach(([k, x], i) => { if (empty(x.see)) out.push(`struggle: "${k}" is not something we see`); const p = order[i - 1]; if (p && x.at < p[1].at) out.push(`struggle: "${k}" (${x.at}s) comes before "${p[0]}" (${p[1].at}s)`); });
@@ -122,5 +130,12 @@ export function reviewStory(s: Story, duration: number, text: TextCue[] = []): s
   if (Math.abs((s.beats.at(-1)?.to ?? 0) - duration) > 0.05) out.push('the beats do not cover the whole film');
   if (duration - s.payoff.at < 1.5) out.push(`only ${(duration - s.payoff.at).toFixed(1)}s after the payoff: leave at least 1.5s to feel it`);
   if (s.plant && s.plant.at > duration * 0.4) out.push('the planted detail comes late: it will read as an explanation');
+  if (!s.approved || s.craft) out.push(...reviewCraft(s, duration, text));
   return out;
+}
+
+/** Before any animation: the lines of the beat sheet as text cues, one after the other, so that reading time and endings can already be judged. */
+export function scriptText(s: Story): TextCue[] {
+  return s.beats.flatMap((b) => { const lines = [...(b.says ?? []).map((text) => ({ text, kind: 'bubble' as const })), ...(b.caption ? [{ text: b.caption, kind: 'caption' as const }] : [])], need = lines.map((l) => 0.9 + l.text.length * 0.055), sum = need.reduce((x, y) => x + y, 0), rest = Math.max(0, b.to - b.from - sum) / 2; let t = b.from + Math.min(0.5, rest);
+    return lines.map((l, i) => { const at = t, until = Math.min(b.to, at + need[i]); t = until; return { ...l, at, until, event: at, adds: 'planned', ...(l.kind === 'bubble' ? { from: 'left' as const } : {}) } as TextCue; }); });
 }

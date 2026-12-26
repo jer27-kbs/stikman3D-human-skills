@@ -1,6 +1,6 @@
 # Visual storytelling
 
-Read `clarity.md`, then `stakes.md`, first. It ends with a beat sheet that must hold up before anything is animated.
+Read `clarity.md`, `stakes.md` and `scene-design.md` first. It ends with a beat sheet that must hold up before anything is animated.
 
 ## 1. From insight to premise
 1. **Insight**: one true thing about people, in a sentence. "We take silence for rejection."
@@ -33,7 +33,7 @@ None of these devices may cost clarity: the viewer may wonder *what will happen*
 | Empty space | in front of the gaze = expectation; behind the back = vulnerability; around = isolation |
 | Height | camera above = fragile; below = imposing; eye level = with them |
 | Light | what is lit is what matters. Tie each light change to a turn in the story |
-| Colour | warm = human presence, cool = absence. One accent, with a reason. Write the colour script as one word per beat |
+| Colour | warm = human presence, cool = absence. One accent, with a reason. One entry per sequence: `color-script.md` |
 | Shape and line | curves and openings welcome; verticals, frames and doors separate |
 | Depth | an obstacle between us and them (glass, door, rain) is felt before it is understood |
 
@@ -42,15 +42,17 @@ One focal point per shot: the brightest, most contrasted or only moving thing. G
 ## 5. The beat sheet
 Write `<id>.story.ts` (type `Story`, model: `planks.story.ts`). It holds the insight, premise, goal, stakes, three hooks, the promise, both payoffs, who would send it to whom, and one entry per beat:
 
-`from, to, shot, action, caption?, sound, knows, assumes, question, emotion, purpose, link, because, weakness`
+`from, to, shot, action, caption?, sound, knows, assumes, question, emotion, purpose, link, because, weakness, play {wants, from, to, eye, cut}, sketch?`
 
-`purpose` is one of: inform, context, curiosity, attachment, stakes, challenge, plant, payoff, breathe. `weakness` is an honest guess at why someone would leave here; revise until the worst one is acceptable. `npm run check` reads the sheet and reports structural holes. It cannot tell whether the story is good.
+`emotion` is the viewer's, `play` is the person on screen (`scene-design.md`, 4). `sketch` places flat shapes (`figure`, `sit`, `hand`, `disc`, `box`, `shade`, `cloth`, `cat`: x, y, height, colour) so that composition and colours can be judged before any 3D.
+
+`purpose` is one of: inform, context, curiosity, attachment, stakes, challenge, plant, payoff, breathe. `weakness` is an honest guess at why someone would leave here; revise until the worst one is acceptable. `npm run story <id>` reads the sheet and reports structural holes (`npm run check` does it again with the animation). It cannot tell whether the story is good.
 
 ## 6. Story tests, before drawing
 | Test | Question | If it fails |
 |---|---|---|
 | Stranger | What does someone say who has never heard of it? | see `clarity.md` |
-| Silent | Sound off, is the story clear? | fix the action, then label the object |
+| Silent | Sound off **and every line covered**, is the story clear? What is lost? | fix the action, then label the object |
 | Caption | Does each caption say what the image cannot? | cut it |
 | Silhouette | Black shapes only: is the intention readable? | stronger key pose, turn the body to profile |
 | Causality | Does each beat follow by "but" or "therefore"? | cut or connect |

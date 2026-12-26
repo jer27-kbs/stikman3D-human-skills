@@ -29,5 +29,9 @@ export function feel(t: number, keys: [number, Mood, number?][]): Face {
   for (const [at, mood, fade = 0.35] of keys.slice(1)) if (t > at) now = mix(now, MOODS[mood], seg(t, at, at + fade, inOutSine));
   return now;
 }
+/** Seen from above, level brows look angry, even over a smile: lift their inner ends. k 0..1. Use it on smiles when the camera looks down or the head bows. */
+export const soften = (f: Face, k = 1): Face => (k > 0 ? { ...f, brow: Math.max(f.brow, mix(f.brow, 0.45, k)) } : f);
+/** Would this smile look angry? above: angle in radians between the direction of the face and the camera, + when the camera is higher. */
+export const looksAngry = (f: Face, above: number) => f.smile > 0.3 && f.brow < 0.3 && above > 0.35;
 /** How different two faces look, 0..~2. */
 export const faceGap = (a: Face, b: Face) => Math.hypot(a.brow - b.brow, 0.6 * (a.lift - b.lift), a.smile - b.smile, a.open - b.open, 0.7 * (a.wide - b.wide), a.joy - b.joy, a.tears - b.tears);

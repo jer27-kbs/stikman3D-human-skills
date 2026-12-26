@@ -25,6 +25,8 @@ Rain starts, a plank is lost, a star is won, someone comes home: within about ha
 | Yes to something that will cost | `worry`, then `brave` | looks at the price, `sigh`, `nod` |
 | A gift too big | `wonder`, `happyTears` | `handsOnCheeks`, looks up and down, then `cheer` |
 
+**Smiles seen from above look angry.** With the camera higher than the face, or the head bowed, level brows slide down over the eyes and a happy face becomes a threat. Lift them with `soften(face)` from `face.ts`, eased in over 0.3 s, or lower the camera. `npm run check` names the person and the moment.
+
 Expressions are simple lines (brows, eyes, mouth, blue tears), never a realistic face. Films made with the two neutral dots keep them; new stories use `face`.
 
 ## The chain
@@ -59,6 +61,13 @@ Size: large and clear at the peaks, small between them. Never shrink a feeling u
 - The gaze tells the viewer where to look next: aim it at the next focal point before cutting to it.
 - **Blink for a reason**: a change of thought, a large head turn, a big shift of gaze. Use `blinkOn(t, [times])`. A blink in the middle of a held look tells the viewer the thought has ended; do not put one there by accident.
 - `blinkAt` (regular blinks) is only for background figures or long neutral holds.
+
+## Hands
+The round hand is enough for wide and medium shots. **When a hand tells the story, come close and give it fingers** (`<Fingers>`, see "Hands with fingers" in `engine.md`): letting go, holding tighter, a finger that hesitates, a palm that opens. A gesture nobody can read is a gesture that does not exist.
+- One hand per close-up, or two that touch. Keep the other hands out of the frame.
+- Fingers never move in one block: `fingersTo` closes them one after the other over 0.4 to 0.8 s. Slow is trust or sleep, fast is fear.
+- Dark, plain background behind ivory hands (dark wood, night blue). On cream or white they vanish.
+- The same grip, open then closed, is a complete story: show both, from the same angle.
 
 ## Silhouette
 Key poses in profile or three-quarter, hands clear of the trunk, one line of action. If two poses in a row have the same outline, one is not needed.

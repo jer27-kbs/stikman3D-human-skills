@@ -38,7 +38,7 @@ export const Bubble: React.FC<{ t: number; at: number; until: number; from: 'lef
   const p = anchor && cam ? project(anchor, cam) : undefined, left = p ? Math.min(FRAME.w - SAFE.right - W, Math.max(SAFE.left, mine ? p.x - W + 60 : p.x - 60)) : SAFE.left;
   return (
     <div style={{ position: 'absolute', left, width: p ? W : FRAME.w - SAFE.left - SAFE.right, ...(p ? { bottom: FRAME.h - Math.max(SAFE.top + 170, p.y - 26) } : { top: clampY(y, 170) }), display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', opacity: o.opacity, transform: `translateY(${o.y}px)` }}>
-      <div style={{ maxWidth: W, padding: '22px 32px 24px', borderRadius: 38, [mine ? 'borderBottomRightRadius' : 'borderBottomLeftRadius']: 10, background: mine ? '#35588A' : '#29323F', color: C.ivory, fontFamily: FONT.message, fontWeight: size > 50 ? 500 : 400, fontSize: size, whiteSpace: anchor && children.length < 22 ? 'nowrap' : undefined, lineHeight: 1.32 }}>
+      <div style={{ maxWidth: W, padding: '22px 32px 24px', borderRadius: 38, [mine ? 'borderBottomRightRadius' : 'borderBottomLeftRadius']: 10, background: mine ? '#35588A' : '#29323F', color: C.ivory, fontFamily: FONT.message, fontWeight: size > 50 ? 500 : 400, fontSize: size, whiteSpace: children.includes('\n') ? 'pre' : anchor && children.length < 22 ? 'nowrap' : undefined, lineHeight: 1.32 }}>
         {sent ? children : <span style={{ display: 'flex', gap: 12, height: 55, alignItems: 'center' }}>{[0, 1, 2].map((i) => <i key={i} style={{ width: 14, height: 14, borderRadius: 7, background: C.ivory, opacity: 0.3 + 0.5 * Math.max(0, Math.sin((t - at) * 5 - i * 0.9)) }} />)}</span>}
       </div>
     </div>

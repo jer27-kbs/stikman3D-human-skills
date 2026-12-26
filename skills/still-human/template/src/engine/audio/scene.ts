@@ -1,5 +1,6 @@
 // What an episode says about its sound. Pure data and functions of time.
 import type { V3 } from '../ease.ts';
+import type { Score } from './score.ts';
 
 /** Independent stems, each written to its own file. */
 export const TRACKS = ['ambience', 'foley', 'object', 'texture', 'music'] as const;
@@ -28,6 +29,8 @@ export type AudioScene = {
   /** Sound of a figure's weight arriving on a seat. */
   seat?: Spec;
   beds: Bed[]; shots?: Shot[];
+  /** A finished piece of music, instead of notes placed one by one. */
+  score?: Score;
   /** Walls or large objects between a source and the camera: 0..1. */
   occlusion?: (source: V3, t: number) => number;
 };

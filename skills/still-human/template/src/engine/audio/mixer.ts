@@ -5,6 +5,7 @@ import type { Timing } from '../episode.ts';
 import { dot, len, norm, sub } from '../rig.ts';
 import { detect, type Hit } from './events.ts';
 import { amp, db, decode, DIR, load, SR, type Sound, type Take } from './library.ts';
+import { playScore } from './score.ts';
 import { TRACKS, type AudioScene, type Space, type Spec, type Track } from './scene.ts';
 
 type Stereo = [Float32Array, Float32Array];
@@ -142,6 +143,8 @@ export function mix(ep: Timing): { stems: Record<Track, Stereo>; placed: Placed[
     const w = convolve(sends[k][c], impulse(scene.space, 11 + c * 31)), g = amp(wet + (k === 'music' || k === 'texture' ? 9 : 6));
     for (let i = 0; i < N; i++) stems[k][c][i] += w[i] * g;
   }
+  // 5. A finished piece of music is already mixed: it gets no room, and steps back under the film's own sounds.
+  if (scene.score) playScore(scene.score, stems.music, [stems.foley, stems.object]);
   // No click at the last sample.
   for (const k of TRACKS) for (const c of [0, 1]) for (let i = 0; i < 2400; i++) stems[k][c][N - 1 - i] *= i / 2400;
   return { stems, placed: placed.sort((a, b) => a.at - b.at), hits, used: [...used] };

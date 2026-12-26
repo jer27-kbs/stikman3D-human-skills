@@ -31,12 +31,31 @@ Copy-Item -Recurse -Force stikman3D-human-skills\skills\* "$HOME\.claude\skills\
 ```
 Needs Node 22.18+ and ffmpeg. `video-rea` also needs Python with Pillow and numpy.
 
+**Other agents** (Codex, opencode, Goose and others that read `SKILL.md` folders): copy or link the same three folders into the skills folder of your tool. With a link, all your agents share one copy. If your tool does not find a skill by itself, ask for it by name.
+
 ## Use
 
 ```
 /still-human make a 45-second film about a grandfather who learns to read for his grandson
 ```
 From a video you like: `/video-rea <file>`, then `/video-brief`, then `/still-human`.
+
+## What it checks
+
+- **The script, before any 3D** (`npm run story <id>`): what is at stake, the fall and the rise, repetitions, colours, one single ending.
+- **Every frame** (`npm run check`): sliding feet, unreachable limbs, lost contacts, events nobody reacts to, unreadable text, smiles that look angry from above.
+- **The picture** (`npm run look <id>`): colour, grey and phone size, and where the eye goes.
+- **The sound**: each planned silence is measured, and the sound that fills it is named.
+
+These checks find mistakes; they do not promise views.
+
+## Let your agent improve it
+
+The skill includes a small tool that saves a copy, tests the change, refuses it if something breaks, and writes it in a [journal](skills/still-human/CHANGELOG.md). See [`improving.md`](skills/still-human/references/improving.md).
+```bash
+node tools/improve.mjs note --by "<agent>" --what "<what was learnt on a film>"
+```
+Run it from the `still-human` skill folder.
 
 ## Examples
 
@@ -48,7 +67,7 @@ From a video you like: `/video-rea <file>`, then `/video-brief`, then `/still-hu
 | [The Answer](examples/the-answer-draft.mp4) | Small draft, 28 s, set aside because its first viewer did not understand it |
 | [Puddle](examples/puddle-draft.mp4) | Small draft, 8 s |
 
-Their source code is in [`skills/still-human/template/src/episodes`](skills/still-human/template/src/episodes).
+Their source code is in [`skills/still-human/template/src/episodes`](skills/still-human/template/src/episodes), with one more film given as code only: `hold`, an interior at night with close-ups of hands.
 
 ## Reference analyses
 

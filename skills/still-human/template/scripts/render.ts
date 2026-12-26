@@ -42,7 +42,7 @@ if (mode === 'keys' || mode === 'board') {
   console.log(`out/${id}-${mode}.jpg  (left to right: ${moments.join(', ')} s; single frames in ${dir}/)`);
   if (mode === 'board') {
     const { storyboard } = await import('./storyboard.ts');
-    writeFileSync(`out/${id}-storyboard.html`, storyboard(ep, frames.map((_, i) => readFileSync(`${dir}/${String(i).padStart(2, '0')}.jpg`).toString('base64'))));
+    writeFileSync(`out/${id}-storyboard.html`, storyboard(ep.story!, ep.duration, frames.map((_, i) => readFileSync(`${dir}/${String(i).padStart(2, '0')}.jpg`).toString('base64'))));
     console.log(`out/${id}-storyboard.html`);
   }
 } else {
@@ -61,9 +61,11 @@ if (mode === 'keys' || mode === 'board') {
   const v = probe.streams.find((s: any) => s.codec_type === 'video'), a = probe.streams.find((s: any) => s.codec_type === 'audio');
   const scan = run('ffmpeg', ['-hide_banner', '-i', out, '-vf', 'blackdetect=d=0.1:pix_th=0.03,freezedetect=n=-65dB:d=0.7', '-af', 'ebur128=peak=true', '-f', 'null', '-']);
   const sum = scan.slice(scan.lastIndexOf('Summary:')), num = (re: RegExp) => Number(sum.match(re)?.[1]);
+  const quiet: { problem?: string }[] = JSON.parse(readFileSync(`out/${id}-audio.json`, 'utf8')).silences ?? [];
   const qa = {
     file: out, size: `${v.width}x${v.height}`, fps: v.r_frame_rate, codec: v.codec_name, pixFmt: v.pix_fmt, seconds: Number(probe.format.duration), expectedSeconds: ep.duration,
     audio: a?.codec_name ?? null, lufs: num(/I:\s+(-?[\d.]+) LUFS/), truePeakDb: num(/Peak:\s+(-?[\d.]+) dBFS/),
+    silences: quiet.length ? quiet.flatMap((q) => q.problem ?? []) : 'none planned',
     black: scan.match(/black_start:[^\n]*/g) ?? [], frozen: scan.match(/freeze_(start|duration): [\d.]+/g) ?? [], megabytes: +(probe.format.size / 1e6).toFixed(2), renderSeconds: Math.round((Date.now() - started) / 1000),
   };
   writeFileSync(`out/${id}-${mode}-qa.json`, JSON.stringify(qa, null, 2));

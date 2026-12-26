@@ -26,7 +26,8 @@ Captions:
 
 ## Tests
 - Captions: cover the line, does the film still work? It should. Labels and bubbles: cover them, does the viewer have to guess more? If not, cut them.
-- Does it name a visible action or a feeling ("He waits", "She is sad")? Cut.
+- Does it name a visible action, a feeling or a decision ("He waits", "She is sad", "I'm scared. But she needs me.")? Cut, and play it.
+- After the emotional answer, two lines at most, and none once the last gesture has begun.
 - Is it true at the end? A line that misleads must be fair on a second viewing: ambiguous, never false.
 - Could it hang on any motivational video? Rewrite it or cut it.
 

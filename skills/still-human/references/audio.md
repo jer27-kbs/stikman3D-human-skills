@@ -34,7 +34,16 @@ Meaning and devices (off-screen sound, bridges, silence): `emotional-sound.md`. 
 - Space tells the emotion: rain drawing back under an umbrella says "sheltered" better than music.
 - Music starts at the turn or later: a few recorded piano notes, perhaps a low cello. Silence before the turn is stronger.
 - If the script reports a film left more than about 6 dB under -16 LUFS, one short sound dominates: lower that sound (often a click close to the camera, or a knock) instead of raising the rest.
+- **A close-up makes small sounds huge.** Level follows the camera: a cloth at -10 dB heard from 0.8 m is louder than a door across the street. In close shots, take 6 to 12 dB off cloth, breath and hands.
+- **Planned silences are measured.** For each entry of `craft.silences`, the script compares the mix with the three seconds before: at least 8 dB lower on the whole, and nothing inside closer than 3 dB to what came before. `LOOK silence at ...` names the sound to lower; the result is also in `out/<id>-audio.json` and in the `-qa.json`. Correct the cause, never the master, and leave a breath or the room: a silence is not a hole.
 - Do not layer two busy recordings in the same band.
+
+## A finished piece of music
+When the user supplies one, `audio.score` plays it instead of notes (`engine/audio/score.ts`):
+```ts
+score: { file: 'music/theme.flac', title: 'as given', duck: 3, layers: [{ shift: 0, weight: () => 1, why: 'one take, from its beginning' }], db: (t) => track(t, [[0, -14], [12, -18], [30, -12]]) }
+```
+One take, never cut nor stretched: choose the passage with `shift` (second in the music = second in the film + shift) and follow the story with slow moves of `db`. Several `layers` only for looped music, with shifts that are whole loops apart. If they ask to change only the music, every other sound keeps its exact level. Their rights to publish it are theirs to check: say so.
 
 ## Library
 It lives in this skill's `sounds/` folder (or `STILL_HUMAN_SOUNDS`), shared by all episodes. `library.json` keeps for each file: kind, material, takes, title, author, source URL, licence, licence URL, attribution, origin.
