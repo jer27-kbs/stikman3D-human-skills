@@ -6,16 +6,16 @@ import * as THREE from 'three';
 import { C } from './brand';
 import { lerp, rnd, type V3 } from './ease';
 
-const Cam: React.FC<{ pos: V3; look: V3; fov: number }> = ({ pos, look, fov }) => {
+const Cam: React.FC<{ pos: V3; look: V3; fov: number; roll?: number }> = ({ pos, look, fov, roll = 0 }) => {
   const cam = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   cam.position.set(...pos); cam.fov = fov; cam.near = 0.1; cam.far = 80;
-  cam.lookAt(...look); cam.updateProjectionMatrix();
+  cam.lookAt(...look); if (roll) cam.rotateZ(roll); cam.updateProjectionMatrix();
   return null;
 };
 
 /** One 3D view. Use one per episode, or two stacked for a comparison (see Versus). */
 export const Stage: React.FC<{
-  cam: { pos: V3; look: V3; fov?: number }; bg?: string; fog?: [number, number]; ambient?: number;
+  cam: { pos: V3; look: V3; fov?: number; roll?: number }; bg?: string; fog?: [number, number]; ambient?: number;
   width?: number; height?: number; children: React.ReactNode;
 }> = ({ cam, bg = C.charcoal, fog = [7, 20], ambient = 0.35, width, height, children }) => {
   const v = useVideoConfig();
@@ -23,7 +23,7 @@ export const Stage: React.FC<{
     <ThreeCanvas width={width ?? v.width} height={height ?? v.height} shadows="percentage" gl={{ antialias: true }}>
       <color attach="background" args={[bg]} />
       <fog attach="fog" args={[bg, ...fog]} />
-      <Cam pos={cam.pos} look={cam.look} fov={cam.fov ?? 34} />
+      <Cam pos={cam.pos} look={cam.look} fov={cam.fov ?? 34} roll={cam.roll} />
       <hemisphereLight args={[C.blue, '#1a1410', ambient]} />
       {children}
     </ThreeCanvas>

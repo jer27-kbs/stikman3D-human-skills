@@ -1,3 +1,4 @@
+import { directionOf, passes, frame, reviewWindows, type Windows } from './direction.ts';
 // node scripts/render.ts <episode> board|animatic|keys|preview|final
 //   board    storyboard: one picture per beat + the script -> out/<ep>-storyboard.html
 //   animatic 378x672 with the real sound                    -> out/<ep>-animatic.mp4
@@ -10,7 +11,7 @@ import { FPS } from '../src/engine/episode.ts';
 import { timings } from '../src/episodes/index.ts';
 
 const [id, mode] = process.argv.slice(2), ep = timings[id];
-if (!ep || !['board', 'animatic', 'keys', 'preview', 'final'].includes(mode)) { console.error(`usage: node scripts/render.ts <${Object.keys(timings).join('|')}> <board|animatic|keys|preview|final>`); process.exit(1); }
+if (!ep || !['rough', 'board', 'animatic', 'keys', 'preview', 'final'].includes(mode)) { console.error(`usage: node scripts/render.ts <${Object.keys(timings).join('|')}> <rough|board|animatic|keys|preview|final>`); process.exit(1); }
 const run = (cmd: string, args: string[]) => {
   const r = spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28 });
   if (r.status !== 0) { console.error(`${cmd} ${args.join(' ')}\n${(r.stdout ?? '').slice(-3000)}\n${(r.stderr ?? r.error?.message ?? '').slice(-3000)}`); process.exit(1); }
@@ -21,7 +22,29 @@ const started = Date.now();
 mkdirSync('out', { recursive: true });
 
 if (mode === 'board' && !ep.story) { console.error(`${id} has no beat sheet: add <id>.story.ts first`); process.exit(1); }
-if (mode === 'keys' || mode === 'board') {
+if (mode === 'rough') {
+  // Use absolute scene frames for each excerpt so motion and edit timing stay intact.
+  const args = process.argv.slice(4), audio = args.at(-1) === 'sound';
+  if (audio) args.pop();
+  const t = args.map(Number);
+  const windows: Windows | undefined = args.length === 6
+    ? { opening: [t[0],t[1]], action: [t[2],t[3]], climax: [t[4],t[5]] }
+    : !args.length && ep.story ? directionOf(ep.story)?.rough : undefined;
+  if (!windows) throw Error('Give direction.rough or six times in seconds: opening from/to, action from/to, climax from/to. Append sound for audio.');
+  const problems = reviewWindows(windows, ep.duration);
+  if (problems.length) throw Error(problems.join('\n'));
+  if (audio) run(process.execPath, ['scripts/audio.ts', id]);
+  for (const key of passes) {
+    const [start,end] = windows[key].map(frame);
+    const base = `out/${id}-rough-${key}`, tmp = `${base}-raw.mp4`;
+    remotion('render', 'src/index.ts', id, tmp, '--codec=h264', '--muted', '--scale=0.35', '--crf=26', `--frames=${start}-${end-1}`);
+    const ff = ['-y','-loglevel','error','-i',tmp];
+    run('ffmpeg', [...ff, ...(audio ? ['-ss',String(start/FPS),'-i',`out/${id}.wav`,'-map','0:v','-map','1:a','-c:a','aac','-t',String((end-start)/FPS)] : ['-an']), '-c:v','copy',base+'.mp4']);
+    run('ffmpeg', [...ff,'-an','-vf',`setpts=2*(PTS-STARTPTS),fps=${FPS}`,'-c:v','libx264','-crf','20',base+'-slow.mp4']);
+    rmSync(tmp);
+    console.log(`${base}.mp4 (${start/FPS}–${end/FPS} s, ${audio ? 'sound' : 'muted'}) and ${base}-slow.mp4 (silent half speed)`);
+  }
+} else if (mode === 'keys' || mode === 'board') {
   const moments = mode === 'board' ? ep.story!.beats.map((b) => b.still ?? (b.from + b.to) / 2) : ep.keyMoments;
   const frames = moments.map((t) => Math.min(Math.round(t * FPS), Math.round(ep.duration * FPS) - 1));
   const dir = `out/${id}-${mode}`;

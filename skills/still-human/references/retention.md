@@ -28,4 +28,10 @@ Each step makes the answer matter more: closer to the person, harder to undo, or
 - No "follow for more", no question to the audience on screen.
 
 ## Learning from real numbers
-Only with analytics supplied by the user (retention curve, rewatches, shares). Put them against the beat sheet: which beat, caption, sound or reveal sits at each drop or peak? Views alone, or a comparison of two films, say nothing about the cause. State it as a hypothesis with the number and sample size, change one thing in the next film, and note the result in `learnings.md` in the project. Drops in the first second and at the very end are normal. Without data, say there is none.
+Only with analytics supplied by the user (retention curve, rewatches, shares). Put them against the beat sheet: which beat, caption, sound or reveal sits at each drop or peak? Views alone, or a comparison of two films, say nothing about the cause. State it as a hypothesis with the number and sample size, change one thing in the next film, and note the result in the private project journal. Without data, say there is none.
+
+## Close the loop after each publication
+
+Keep one record per published version in production/<id>.md. Record theme, conflict, opening composition, visual metaphor, palette, animation techniques, editing rhythm and ending. Append dated snapshots when authorised data is available. Compare viewed versus swiped away, retention at specific beats, completion, average percentage viewed, shares and anonymised comment themes. Keep the platform's metric definitions, time since publication, population and denominator. Mark missing data unavailable. Completion and average percentage viewed answer different questions.
+
+Compare like windows and flag differences in audience or runtime. Write the observed change first, then a hypothesis and a competing explanation. Choose one test for the next story, performance or edit. Consult the journal before pitching and log what happened after the next release. Keep personal and analytics data out of the shared skill.

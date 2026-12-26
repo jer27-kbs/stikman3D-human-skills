@@ -1,10 +1,13 @@
+import { directionOf, reviewDirection } from './direction.ts';
 // Physical checks on every frame, without rendering: node scripts/check.ts [episode...]
 import { FPS } from '../src/engine/episode.ts';
 import { BODY, len, solve, sub, toWorld } from '../src/engine/rig.ts';
 import type { V3 } from '../src/engine/ease.ts';
 import { choose } from '../src/engine/audio/mixer.ts';
 import { faceGap, looksAngry, MOODS } from '../src/engine/face.ts';
+import { reviewCamera } from '../src/engine/camera.ts';
 import { reviewStory } from '../src/engine/story.ts';
+import { reviewWind } from '../src/engine/wind.ts';
 import { project, reviewText } from '../src/engine/type/cues.ts';
 import { timings } from '../src/episodes/index.ts';
 
@@ -47,7 +50,12 @@ for (const id of ids) {
   else if (e.story?.approved) console.log(`note ${id}: approved ${e.story.approved}, before the smile check existed: it was not run`);
   if (e.story?.shelved) console.log(`note ${id}: script set aside (${e.story.shelved})`);
   else if (e.story) extra.push(...reviewStory(e.story, e.duration, e.text).map((m) => `story: ${m}`));
-  else console.log(`note ${id}: no beat sheet (story), structure not checked`);
+  const direction = e.story && directionOf(e.story);
+  if (direction) extra.push(...reviewDirection(direction, e.duration, e.cuts ?? []));
+  else if (!e.story) console.log(`note ${id}: no beat sheet (story), structure not checked`);
+  else if (!e.story.shelved && !e.story.approved) console.log(`note ${id}: no shot plan (direction), shots not checked`);
+  if (e.wind) extra.push(...reviewWind(e.wind, e.duration));
+  if (e.view && !e.story?.approved && !e.story?.shelved) extra.push(...reviewCamera(e.view, e.duration, e.cuts));
   if (e.view && e.focus) {
     const see = (t: number) => { const p = project(e.focus!(t), e.view!(t)); return { x: p.x / 1080, y: p.y / 1920 }; };
     let off = 0, first = 0;

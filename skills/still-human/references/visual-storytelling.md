@@ -1,5 +1,9 @@
 # Visual storytelling
 
+## Six links for the pitch and the script
+
+Start from the research in experience.md. Translate the feeling into a situation one could photograph. Show who wants what, the obstacle in the opening composition, the consequence of doing nothing, the decision with a cost, the physical action that makes that decision visible and its emotional consequence. Trace the links through clarity, heart, struggle, direction and payoff. If one link needs a narrator, redraw it. When help is returned, plant how the recipient will become able to help, keep the original loss visible and let the final gesture answer the first.
+
 Read `clarity.md`, `stakes.md` and `scene-design.md` first. It ends with a beat sheet that must hold up before anything is animated.
 
 ## 1. From insight to premise
@@ -40,7 +44,7 @@ None of these devices may cost clarity: the viewer may wonder *what will happen*
 One focal point per shot: the brightest, most contrasted or only moving thing. Give it to `focus` in the timing file so the check can follow it.
 
 ## 5. The beat sheet
-Write `<id>.story.ts` (type `Story`, model: `planks.story.ts`). It holds the insight, premise, goal, stakes, three hooks, the promise, both payoffs, who would send it to whom, and one entry per beat:
+Write `<id>.story.ts` (type `DirectedStory`, use `hold.story.ts` for the base and `directing.md` for the additional fields). It holds the insight, premise, goal, stakes, three hooks, the promise, both payoffs, who would send it to whom, and one entry per beat:
 
 `from, to, shot, action, caption?, sound, knows, assumes, question, emotion, purpose, link, because, weakness, play {wants, from, to, eye, cut}, sketch?`
 

@@ -1,12 +1,16 @@
+import { reviewDirection, type Direction } from './direction.ts';
 // node scripts/regress.ts : do the checks still catch the mistakes that were made on real films, and accept their corrections?
 import { reviewSilences } from '../src/engine/audio/silence.ts';
+import { reviewCamera, dive, handheld, jolt, type View } from '../src/engine/camera.ts';
+import { reviewChain, type Chain } from '../src/engine/chain.ts';
 import { reviewTones, type Tone } from '../src/engine/craft.ts';
 import { looksAngry, MOODS, soften, type Face } from '../src/engine/face.ts';
 import { digits, FIST, fingersTo, handOf, inPalm, OPEN, turnHand, type Hand } from '../src/engine/hands.ts';
 import { rgb } from '../src/engine/palette.ts';
-import { add, len, mul, STAND, sub } from '../src/engine/rig.ts';
+import { add, len, mul, solve, STAND, sub } from '../src/engine/rig.ts';
 import type { Story } from '../src/engine/story.ts';
 import { holdStory, LAST, SEE } from '../src/episodes/hold.story.ts';
+import { brace, breath, carried, gust, reviewWind, streamer, type Wind } from '../src/engine/wind.ts';
 import { H, measure, verdict, W } from './look.ts';
 import { reviewScript } from './storyboard.ts';
 
@@ -56,4 +60,50 @@ test('F10 a real silence, with a breath in it', quiet((t) => (t < 4 ? 0.3 : t > 
 console.log('\nFreedom: a story without a fall, a mystery or a proof is accepted when it says why');
 test('E1 declared', change((s) => { delete s.struggle; delete s.craft!.proof; delete s.craft!.questions.mystery; s.craft!.without = { struggle: 'a joke: the second try fails too', proof: 'nobody changes, that is the joke', mystery: 'we know everything from the start' }; }), null);
 test('E2 not declared', change((s) => { delete s.struggle; }), /no ordeal/);
+const sample: Direction = {
+  rough: { opening:[0,2], action:[1,3], climax:[3,5] },
+  shots: [{ from:0,to:5,phase:'choice',intensity:4,position:'at the latch',lens:'close',move:'still',subject:'two hands',why:'see who lets go',transition:'end',weight:'heel loads',secondary:'rope swings',sync:'catch opens at 2',
+    thoughts:[{who:'A',state:'safe',notices:'smoke',understands:'too hot',decides:'retreat',at:1.8,body:'pulls',response:'B reaches',release:{initiator:'A',partner:'B',separate:2,partnerMoves:2.3}}]}],
+};
+const plan = (f: (d:Direction)=>void) => { const d=structuredClone(sample); f(d); return reviewDirection(d,5); };
+test('G1 shared grip, A pulls first', reviewDirection(sample,5,[]), null);
+test('G2 partner withdraws a frame too soon',plan(d=>{d.shots[0].thoughts[0].release!.partnerMoves=1.96}),/before the other hand/);
+test('G3 no reason for a camera move',plan(d=>{d.shots[0].why=''}),/missing why/);
+test('G4 missing end of rough cut',plan(d=>{d.rough.climax=[4,6]}),/rough climax/);
+test('G5 hidden cut',reviewDirection(sample,5,[2]),/timing.cuts/);
+test('G6 decision after shot',plan(d=>{d.shots[0].thoughts[0].at=5}),/decision outside/);
+test('G7 directed script requires shot list',reviewScript(holdStory,true).problems,/missing direction/);
+test('G8 timeline gap',plan(d=>{d.shots[0].from=1}),/gap/);
+test('G9 missing intensity',plan(d=>{d.shots[0].intensity=0}),/intensity/);
+
+console.log('\nH. Wind and camera');
+const air = (force: (t: number) => number, turn = 0): Wind => (t) => ({ dir: [-Math.cos(turn * t), 0, Math.sin(turn * t)], force: force(t) }), storm = air((t) => (0.4 + 0.5 * gust(t, 3)) * breath(t) * (t > 7 ? Math.max(0, 1 - (t - 7)) : 1));
+test('H1 a gust that starts in one frame', reviewWind(air((t) => (t < 3 ? 0.1 : 0.9)), 10), /jumps by/);
+test('H2 a storm that never changes', reviewWind(air((t) => 0.7 * breath(t)), 10), /same all along/);
+test('H3 a wind that turns round', reviewWind(air((t) => 0.3 + 0.5 * gust(t, 3), 0.3), 10), /it turns by/);
+test('H4 gusts, then calm', reviewWind(storm, 10), null);
+test('H5 cloth hangs in calm air and streams in a storm', (() => { const tip = (f: number) => streamer([0, 1.4, 0], 0.6, air(() => f), 2).at(-1)!, a = tip(0), b = tip(0.9); return Math.abs(a[0]) < 0.08 && a[1] < 0.85 && b[0] < -0.45 ? [] : [`calm ${a}, storm ${b}`]; })(), null);
+test('H6 the body leans against the wind, whichever way it faces, feet planted', [Math.PI / 2, -Math.PI / 2, 0].flatMap((yaw) => { const a = { pos: [0, 0, 0] as [number, number, number], yaw, pose: { ...STAND } }, was = solve(STAND).chest, b = brace(a, air(() => 0.8), 2), s = solve(b.pose).chest, x = (s[0] - was[0]) * Math.cos(yaw) + (s[2] - was[2]) * Math.sin(yaw); return x > 0.08 && b.pose.footL === STAND.footL ? [] : [`yaw ${yaw}: chest moves ${x.toFixed(2)} m against the wind`]; }), null);
+test('H7 leaves never jump while they are visible', Array.from({ length: 290 }, (_, f) => f / 30).flatMap((t) => { const a = carried(storm, t, 20), b = carried(storm, t + 1 / 30, 20); return a.flatMap((p, i) => (len(sub(b[i].pos, p.pos)) > 0.6 && Math.min(p.alpha, b[i].alpha) > 0.2 && Math.abs(b[i].pos[0] - p.pos[0]) > 0.6 ? [`leaf ${i} jumps at ${t.toFixed(2)}s`] : [])); }), null);
+const still: View = { pos: [0, 1.4, 5], look: [0, 1.1, 0], fov: 36 };
+test('H8 a camera that shakes all the time', reviewCamera((t) => ({ ...still, look: [0.12 * Math.sin(t * 40), 1.1 + 0.1 * Math.sin(t * 33), 0] }), 10), /it shakes for/);
+test('H9 the film ends on a tilted horizon', reviewCamera(() => ({ ...still, roll: 0.12 }), 10), /tilted horizon/);
+test('H10 too much tilt', reviewCamera((t) => ({ ...still, roll: 0.5 * Math.sin((Math.PI * t) / 10) }), 10), /tilts by/);
+test('H11 a dive, a hand-held storm and one blow are accepted', reviewCamera((t) => jolt(handheld(dive(t, 0, 1.8, { pos: [9, 6, 25], look: [0, -2, 0], fov: 40 }, still), t, 1), t, [[6, 1]]), 9), null);
+test('H12 a dive shrinks the distance evenly and ends on the near view', (() => { const far: View = { pos: [0, 1, 41], look: [0, 1, 0], fov: 40 }, d = [0, 1, 2].map((t) => { const v = dive(t, 0, 2, far, still, (x) => x); return len(sub(v.pos, v.look)); }), end = dive(2, 0, 2, far, still); return Math.abs(d[1] / d[0] - d[2] / d[1]) < 1e-6 && len(sub(end.pos, still.pos)) < 1e-6 ? [] : [`distances ${d}`]; })(), null);
+console.log('\nI. Each event has a cause');
+const chain: Chain = { rule: { see: 'one lamp, and two paths that part', at: 0.5 }, threat: { what: 'the fog', grows: [{ see: 'a white line far below', at: 1 }, { see: 'the fence is gone', at: 9 }, { see: 'he cannot see his own feet', at: 17 }] },
+  turns: [{ at: 4, problem: 'she has no lamp', from: 'rule', answer: 'he gives her his' }, { at: 11, problem: 'he walks blind and falls', from: 'answer', answer: 'he calls, and she turns round' }, { at: 19, problem: 'the fog covers the lamp', from: 'threat', answer: 'she lights the dry grass' }],
+  object: { thing: 'the lamp', passes: [{ see: 'he puts it in her hand', at: 5 }, { see: 'she puts it back in his', at: 24 }] }, bookend: { first: 'he ties the lamp to her wrist', last: 'she ties it to his' } };
+const link = (f: (c: Chain) => void) => { const c = structuredClone(chain); f(c); return reviewChain(c, 28); };
+test('I1 a complete chain', link(() => {}), null);
+test('I2 the rule is learnt too late', link((c) => { c.rule.at = 8; }), /rule of the story is only seen/);
+test('I3 the threat is forgotten', link((c) => { c.threat!.grows[1].at = 14; }), /nobody sees the threat/);
+test('I4 bad luck in the middle', link((c) => { c.turns[1].from = 'chance'; }), /happens by luck/);
+test('I5 answers that cost nothing', link((c) => { c.turns[1].from = 'threat'; }), /no answer ever costs/);
+test('I6 the object never changes hands', link((c) => { c.object!.passes.length = 1; }), /never changes hands/);
+test('I7 the ending repeats the opening', link((c) => { c.bookend.last = c.bookend.first; }), /first one unchanged/);
+test('I8 a story without a threat or an object', link((c) => { delete c.threat; delete c.object; c.turns[2].from = 'answer'; }), null);
+test('I9 a new film with an ordeal must write its chain', reviewScript(holdStory, true).problems, /needs its rule/);
+
 console.log(bad ? `\n${bad} test(s) failed` : '\nAll tests passed'); process.exit(bad ? 1 : 0);

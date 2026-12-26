@@ -5,13 +5,14 @@ import { ModelSheet } from './ModelSheet';
 import { TypeSheet } from './TypeSheet';
 import { timings } from './episodes/index.ts';
 import { Answer } from './episodes/answer';
+import { Gale } from './episodes/gale';
 import { Hold } from './episodes/hold';
 import { Yes } from './episodes/yes';
 import { Planks } from './episodes/planks';
 import { Pilot } from './episodes/pilot';
 import { Puddle } from './episodes/puddle';
 
-const films: Record<string, React.FC> = { pilot: Pilot, puddle: Puddle, answer: Answer, yes: Yes, planks: Planks, hold: Hold };
+const films: Record<string, React.FC> = { pilot: Pilot, puddle: Puddle, answer: Answer, yes: Yes, planks: Planks, hold: Hold, gale: Gale };
 
 export const Root: React.FC = () => (
   <>

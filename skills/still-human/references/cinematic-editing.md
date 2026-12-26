@@ -8,7 +8,7 @@ Cut when the viewer needs something this shot cannot give: a face, what it looks
 - Cut on a look, a movement or a sound, not at random.
 - Keep a reaction shot only if the thought changes in it. Then do not leave before the change is complete.
 - Fast cutting is not storytelling. Change *information*, not angle, to renew attention.
-- No wipes, zoom punches, shakes or flash frames. A straight cut, or a sound that crosses it.
+- No wipes, zoom punches, decorative shakes or flash frames. In danger the camera may tremble with the wind or take one blow that we see (`intensity.md`). A straight cut, or a sound that crosses it.
 
 ## Pace by function
 | Beat | Length |
@@ -32,4 +32,10 @@ Cut when the viewer needs something this shot cannot give: a face, what it looks
 - Every light has a visible source; neutral fill (`#CBD8EC`) so ivory stays ivory; cool rim behind.
 
 ## In code
-Return position, target and `fov` from one `view(t)` function that switches at the times listed in `cuts`; the Stage, the sound and the check all use it. A figure may be repositioned at a cut (time skipped): the check ignores jumps exactly there and nowhere else.
+Return position, target, `fov` and, if needed, `roll` from one `view(t)` function that switches at the times listed in `cuts`; the Stage, the sound and the check all use it. A figure may be repositioned at a cut (time skipped): the check ignores jumps exactly there and nowhere else.
+
+## Match the lens to the experience
+
+Complete each shot in direction before cutting. A high wide view can expose the drop and a tiny figure. A subjective angle shares danger. A close lens impression lets us see hesitation or pain. Track beside effort with a near post crossing faster than a distant wall. Separate foreground, subject and distant haze. Keep the grip visible. Use a small controlled roll only when balance is lost and the camera supports it. Return to a level, steady frame as safety returns.
+
+Follow the intensity curve. Vary the interval between cuts. Hold anticipation, cut on directed action, preserve the velocity vector, screen side and geography through the cut, and leave the reaction long enough to see the thought land. Remove decorative zooms and repetitive coverage. Compare each moving shot against a locked version. Keep the movement only when it adds information or feeling.

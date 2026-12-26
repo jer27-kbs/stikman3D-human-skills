@@ -34,7 +34,7 @@ Expressions are simple lines (brows, eyes, mouth, blue tears), never a realistic
 
 | Step | On a stick body | Typical time |
 |---|---|---|
-| Perception | everything stops; the head turns first | 0.1-0.3 s after the stimulus |
+| Perception | eyes find the stimulus, then the head follows when needed | 0.1-0.3 s after the stimulus |
 | Thought | stillness, one blink, maybe the gaze drops | 0.4-1.2 s |
 | Decision | small breath in: `curl` opens, weight shifts | 0.2-0.4 s |
 | Action | head, then shoulders, then hand, then feet | overlapping by 0.1-0.2 s |
@@ -76,3 +76,16 @@ Key poses in profile or three-quarter, hands clear of the trunk, one line of act
 `alive(actor, t, seed)` as the last layer: breath and small drift, never visible as a movement. No bobbing and no gestures to fill time; human gestures with a thought behind them are in `touching.md`.
 
 **Acting plan** in the storyboard: for each figure, what they want in this beat, what they notice, and the one pose that says it.
+
+## A decision must have an author
+
+Time the transition in thoughts and reactions. Fear can travel from eyes to head, tightening shoulders, caught breath, weight on the back foot, an uncertain grip and retreat. Determination can start with a failed reach, then a locked gaze, brows narrowing, fingers firming, hips driving past a planted foot. Give the observer a beat to understand. Show a held reaction even when the camera stays put.
+
+For a broken promise, stage the grip, the first withdrawal and the abandoned palm in one readable axis. In a 30 fps example, eyes move at 11.3 s, shoulders lock at 11.5, a wrist trembles at 11.7, one hand pulls out at 12, the other remains offered at 12.2 and its owner's smile fades at 12.6. Let the body stumble after the choice. Test the initiating wrist against a fixed point in the set.
+
+## Draw the weight in the poses
+
+- Mark anticipation, key silhouettes, contact, compression, recovery and settle. Lower the pelvis before a jump. Load the support foot before lifting the other. Plant it in world space. Let hips turn before shoulders and offset the leading hand from the trailing one.
+- Trace arcs through hands and head. Space poses farther apart as a fall accelerates under gravity, then absorb impact through ankles, knees and spine. Preserve horizontal momentum until a force changes it. Brake over time, let the trunk overshoot and recover. Avoid translating a rigid pose. Keep 30 fps and correct the spacing.
+- A carried person pulls arms toward their reach limit. Lower the carrier's shoulders, compress the spine, widen the stance and add a corrective step and breath. Hang the passenger's mass below the grip. Test contacts every frame and counterbalance both bodies without stretching bones.
+- Follow through with a delayed wrist, swaying hem, displaced snow or dust that settles after the body. Recheck joint alignment, proportions, accessory anchors, age scale, wind and direction on both sides of every cut.

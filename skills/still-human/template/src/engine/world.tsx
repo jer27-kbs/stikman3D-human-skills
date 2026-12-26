@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { AbsoluteFill } from 'remotion';
 import * as THREE from 'three';
 import { rnd, type V3 } from './ease';
+import { travelled, type Wind } from './wind';
 
 const paint = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) => {
   const e = document.createElement('canvas'); e.width = w; e.height = h; draw(e.getContext('2d')!);
@@ -66,7 +67,7 @@ export const Trees: React.FC<{ at: [number, number, number][]; color: string; tr
   ))}</>
 );
 /** Tufts of grass outside the acting area: |z| or |x| larger than `clear`. */
-export const Grass: React.FC<{ color: string; count?: number; clear?: [number, number]; flowers?: number }> = ({ color, count = 1100, clear = [3.1, 1.7], flowers = 0 }) => {
+export const Grass: React.FC<{ color: string; count?: number; clear?: [number, number]; flowers?: number; /** Lie down under the wind (see wind.ts). */ wind?: Wind; t?: number }> = ({ color, count = 1100, clear = [3.1, 1.7], flowers = 0, wind, t = 0 }) => {
   const mesh = useMemo(() => {
     const g = new THREE.ConeGeometry(0.016, 0.2, 4); g.translate(0, 0.1, 0);
     const m = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ roughness: 1 }), count), o = new THREE.Object3D();
@@ -77,6 +78,12 @@ export const Grass: React.FC<{ color: string; count?: number; clear?: [number, n
     m.frustumCulled = false; return m;
   }, [count, clear[0], clear[1]]);
   (mesh.material as THREE.MeshStandardMaterial).color.set(color);
+  if (wind) {
+    // Lean every blade downwind; the wave crosses the field with the gust.
+    const base = (mesh.userData.base ??= Float32Array.from(mesh.instanceMatrix.array)) as Float32Array, m = new THREE.Matrix4(), q = new THREE.Matrix4(), p = new THREE.Vector3(), { dir, force } = wind(t), axis = new THREE.Vector3(dir[2], 0, -dir[0]).normalize(), way = travelled(wind, t);
+    for (let i = 0; i < count; i++) { m.fromArray(base, i * 16); p.setFromMatrixPosition(m); m.setPosition(0, 0, 0); q.makeRotationAxis(axis, Math.min(1.25, force * (1 + 0.3 * Math.sin(way * 1.6 - (p.x * dir[0] + p.z * dir[2]) * 1.4 + rnd(i))))); m.premultiply(q); m.setPosition(p); mesh.setMatrixAt(i, m); }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
   return <><primitive object={mesh} />{flowers > 0 && Array.from({ length: 60 }, (_, i) => { const x = (rnd(i + 900) - 0.5) * 9, back = rnd(i + 910) > 0.45; return <mesh key={i} position={[x, 0.14 * flowers, back ? -1.9 - rnd(i + 920) * 3 : 1.9 + rnd(i + 920)]} scale={flowers * (0.02 + 0.016 * rnd(i + 930))}><sphereGeometry args={[1, 10, 8]} /><meshStandardMaterial color={['#FFE08A', '#FFFFFF', '#F19AA8'][i % 3]} emissive="#555044" /></mesh>; })}</>;
 };
 /** Finishing: darker corners and a breath of warm light. Place between the Stage and the text. */

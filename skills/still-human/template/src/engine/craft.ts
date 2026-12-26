@@ -25,7 +25,7 @@ export type Craft = {
   /** Moments where the sound steps back, on purpose. */ silences: { at: number; seconds: number; why: string }[];
   /** With every line removed: what is still understood, and what is lost. */ wordless: string;
   /** Colour script, covering the whole film. */ tones: Tone[];
-  /** Parts this story does without, and why it is still worth watching. */ without?: Partial<Record<'struggle' | 'proof' | 'mystery', string>>;
+  /** Parts this story does without, and why it is still worth watching. */ without?: Partial<Record<'struggle' | 'proof' | 'mystery' | 'chain', string>>;
 };
 
 /** Lightness step a phone still shows in full sun, and total difference for the accent. */

@@ -4,6 +4,8 @@ import type { Face } from './face.ts';
 import type { Actor } from './rig.ts';
 import type { Story } from './story.ts';
 import type { TextCue } from './type/cues.ts';
+import type { View } from './camera.ts';
+import type { Wind } from './wind.ts';
 
 /** sound: played when the contact begins (from > 0). */
 export type Contact = { name: string; a: V3; b: V3; from: number; to: number; sound?: string };
@@ -28,7 +30,9 @@ export type Timing = {
   /** Times when a body hits something (a fall): sudden stops are normal for a quarter of a second around them. */
   impacts?: number[];
   /** Camera as a function of time, and the point the viewer should be looking at: checked for framing and eye trace. */
-  view?: (t: number) => { pos: V3; look: V3; fov: number };
+  view?: (t: number) => View;
+  /** The wind of the film, when there is one (see wind.ts): the check compares it with the bodies. */
+  wind?: Wind;
   focus?: (t: number) => V3;
   /** Things a stranger needs to see (the hero, the goal, the obstacle): in frame and big enough from `from` to `to`. size = height in metres. */
   mustSee?: { name: string; at: (t: number) => V3; size: number; from: number; to: number }[];

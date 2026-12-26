@@ -1,10 +1,22 @@
 # Quality control
 
-Two rounds. **On paper** (`npm run story <id>`): what the script promises. **On the picture** (`npm run check`, `npm run look <id>`, and your eyes): what the film shows. A pass on paper proves nothing about the picture, and no pass proves that anyone will be moved.
+## Preflight before finishing the animation
 
-Copy the table into `qc-<id>.md`. For every failure write the exact shot, the problem, the correction, then **run the same test again** and write the result. Leave "not tested" where you did not look; never fill it from memory or for a film you could not open.
+Render the opening, most difficult physical action and emotional climax with the rough command in directing.md. Play each at 1×, ½×, muted at normal speed and with every written or spoken cue absent. Repeat with sound once available. For each pass, write what was actually perceived in the journal.
 
-| Pass | Where | Question | Result | Shot, problem | Correction | Retest |
+1. Can a stranger see the conflict immediately and name each person's goal?
+2. On which frame can we first see the decision? Which eye, pose or hand tells us? Can we read the emotion with the face covered?
+3. Does weight move through the feet and hips? Are grips stable before release? Who lets go first? Does the partner react in the intended order? Does the environment respond to the force?
+4. Does the focal point survive grey and phone size? Does the camera add vulnerability, speed or understanding while preserving geography?
+5. Does the climax resolve the opening conflict? Which prior action earned the payoff? Can we feel the consequence before the next cut?
+
+For each miss record shot, absolute time and frame, observation, specific correction and retest result. Example at 30 fps, shot 5, 12.00 s, frame 360, the waiting wrist recedes first. Pin it to the shared grip until separation, let the initiator pull, then hold the empty palm. Rerender that range and check the order at both speeds. Fix weak excerpts before full production. Revisit them after editing and before final render. Never infer a playback verdict from the timing checks.
+
+Three rounds. **Rough motion** comes between paper and the complete animatic. **On paper** (`npm run story <id>`): what the script promises. **On the picture** (`npm run check`, `npm run look <id>`, and your eyes): what the film shows. A pass on paper proves nothing about the picture, and no pass proves that anyone will be moved.
+
+Copy the full table into `production/<id>.md` after its three excerpt rows. For every failure write the exact shot, the problem, the correction, then **run the same test again** and write the result. Leave "not tested" where you did not look; never fill it from memory or for a film you could not open.
+
+| Pass | Where | Question | Result | Shot, timestamp, problem | Correction | Retest |
 |---|---|---|---|---|---|---|
 | First frame | picture | at phone size, in one second: who, what threatens, what do they want? | | | | |
 | First 3 seconds | picture, muted | which question do I ask myself? Is it the one of the ending? | | | | |
@@ -46,7 +58,6 @@ It is a hint. Known false alarms: a bubble (it is meant to be read), a `focus` a
 | **B** | the shadow shrinks, then he takes her hand | he holds her hand under the largest shadow; the kitten is seen afterwards |
 | **C** | blue blanket, blue wall, blue rug | almost black wall, wooden floor, brighter blanket, golden stars in the lamp |
 | **D** | embrace, talk in bed, "And it was tiny." | she falls asleep, her fingers loosen, his stay closed |
-
 | **F** | a smile seen from above looks angry; round hands that cannot hold; a cloth fills the silence | raised brows, fingers that close one after the other, a silence at least 8 dB lower |
 
 When a finished film is criticised, add its mistake here and to `scripts/regress.ts`, with the correction, by the method of `improving.md`.

@@ -1,3 +1,4 @@
+import { directionHTML, directionOf, reviewDirection } from './direction.ts';
 // One self-contained page: the script, one picture per beat, the viewer's mind and the colour script.
 //   node scripts/storyboard.ts <episode>    paper version, before any 3D: reads src/episodes/<episode>.story.ts, draws the sketches, runs the script checks -> out/<episode>-script.html
 //   npm run render <episode> board          the same page with rendered pictures
@@ -31,7 +32,7 @@ export function sketch(marks: Mark[], tone: Tone, mono = false): string {
 export function storyboard(s: Story, duration: number, pictures: string[] = [], problems?: string[]): string {
   const row = (k: string, v: unknown) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`, c = s.craft, tones = c?.tones ?? [], toneAt = (b: Beat) => tones.find((q) => b.from >= q.from - 0.02 && b.from < q.to) ?? tones[0];
   const chip = (h: string, name: string) => `<span class="chip"><i style="background:${esc(h)}"></i><i style="background:${grey(h)}"></i>${esc(name)}<br><code>${esc(h)}</code></span>`;
-  const picture = (b: Beat, i: number) => { const q = toneAt(b); return pictures[i] ? `<img alt="" src="data:image/jpeg;base64,${pictures[i]}">` : b.sketch && q ? `${sketch(b.sketch, q)}<div class="mono">${sketch(b.sketch, q, true)}<small>grey, phone size</small></div>` : ''; };
+  const picture = (b: Beat, i: number) => { const q = toneAt(b); return pictures[i] ? `<img alt="" src="data:image/jpeg;base64,${pictures[i]}"><div class="mono"><img alt="grey thumbnail" style="width:90px;filter:grayscale(1)" src="data:image/jpeg;base64,${pictures[i]}"></div>` : b.sketch && q ? `${sketch(b.sketch, q)}<div class="mono">${sketch(b.sketch, q, true)}<small>grey, phone size</small></div>` : ''; };
   return `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${esc(s.title)} - storyboard</title><style>
 body{margin:0;background:#080A0D;color:#F5F6FA;font:16px/1.5 Manrope,Segoe UI,sans-serif}main{max-width:1080px;margin:auto;padding:40px 20px}
 h1{font-size:44px;margin:0}h2{margin:48px 0 12px;font-size:22px;color:#FFB86B}dl{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;margin:0}dt{color:#9AA5B4}dd{margin:0}
@@ -44,26 +45,31 @@ h1{font-size:44px;margin:0}h2{margin:48px 0 12px;font-size:22px;color:#FFB86B}dl
 ${problems ? `<h2>Script checks</h2>${problems.length ? `<ol class="w">${problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>` : '<p>No structural hole found. This does not say whether the story is good.</p>'}` : ''}
 <dl>${row('Insight', s.insight)}${row('Goal', s.goal)}${row('Stakes', s.stakes)}${row('Promise', s.promise)}${row('We understand', s.payoff.intellectual)}${row('We feel', s.payoff.emotional)}${s.plant ? row('Planted detail', `${sec(s.plant.at)}s: ${s.plant.what}`) : ''}${row('Shared by', s.share)}${row('Colour', s.colour)}${Object.entries(s.acting).map(([k, v]) => row(`Acting: ${k}`, v)).join('')}</dl>
 ${c ? `<h2>Questions and change</h2><dl>${Object.entries(c.questions).map(([k, q]) => row(k === 'emotional' ? 'Emotional question' : 'Mystery', `${q.ask} (${sec(q.at)}s) → ${q.answer} (${sec(q.answered)}s)`)).join('')}${c.proof ? row('Before', `${sec(c.proof.before.at)}s: ${c.proof.before.see}`) + row('Proof of change', `${sec(c.proof.after.at)}s: ${c.proof.after.see}`) + row('Danger still there', `${c.proof.danger.see} (until ${sec(c.proof.danger.until)}s)`) : ''}${c.repeats.map((r) => row(`Comes back: ${r.what}`, `${r.at.map(sec).join(' / ')}s. ${Object.entries(r.differs).map(([k, v]) => `${k}: ${v}`).join('; ')}`)).join('')}${c.silences.map((q) => row(`Silence ${sec(q.at)}s`, `${q.seconds}s: ${q.why}`)).join('')}${row('Without any line', c.wordless)}${Object.entries(c.without ?? {}).map(([k, v]) => row(`No ${k}`, v)).join('')}</dl>
+${s.chain ? `<h2>Why each thing happens</h2><dl>${row('Rule', `${s.chain.rule.see} (${sec(s.chain.rule.at)}s)`)}${s.chain.threat ? row('Threat', `${s.chain.threat.what}: ${s.chain.threat.grows.map((g) => `${g.see} (${sec(g.at)}s)`).join(' → ')}`) : ''}${s.chain.turns.map((q) => row(`${sec(q.at)} s`, `${q.problem} → ${q.answer} (from the ${q.from})`)).join('')}${s.chain.object ? row(s.chain.object.thing, s.chain.object.passes.map((g) => `${g.see} (${sec(g.at)}s)`).join(' → ')) : ''}${row('First gesture', s.chain.bookend.first)}${row('Last gesture', s.chain.bookend.last)}</dl>` : ''}
 <h2>Colour script</h2><div class="strip">${tones.map((q) => `<div title="${esc(q.name)}" style="flex:${q.to - q.from};background:${esc(q.back)}"><u style="background:${esc(q.accent)}"></u><i style="background:${esc(q.figure)}"></i></div>`).join('')}</div>
 ${tones.map((q) => `<div class="tone"><b>${sec(q.from)}-${sec(q.to)} s · ${esc(q.name)}</b><div class="chips">${chip(q.back, 'background')}${q.second ? chip(q.second, 'second') : ''}${chip(q.figure, 'subject')}${chip(q.accent, 'accent')}</div><dl>${row('Look at', q.focus)}${row('Light', q.light)}${row('Change', q.change)}${row('Separation', `subject ${Math.abs(lightness(q.figure) - lightness(q.back)).toFixed(0)} in grey, accent ${gap(q.accent, q.back).toFixed(0)}${q.hidden ? ` (hidden on purpose: ${q.hidden})` : ''}`)}</dl></div>`).join('')}` : ''}
 <h2>Three openings</h2><ol>${s.hooks.map((h, i) => `<li>${i === s.chosen ? '<b>Chosen.</b> ' : ''}${esc(h.image)}<br>Question: ${esc(h.question)}<br>${esc(h.verdict)}</li>`).join('')}</ol>
 ${c ? `<h2>Three last gestures</h2><ol>${c.endings.map((h, i) => `<li>${i === c.ending ? `<b>Chosen, from ${sec(c.close)}s.</b> ` : ''}${esc(h.gesture)}<br>${esc(h.verdict)}</li>`).join('')}</ol>` : ''}
+${directionOf(s) ? directionHTML(directionOf(s)!, esc) : ''}
 <h2>Beats</h2>${s.beats.map((b, i) => `<section class="b"><div>${picture(b, i)}</div><div><h3>${sec(b.from)}-${sec(b.to)} s · ${esc(b.shot)}</h3><p>${b.link === 'opening' ? '' : `<b>${b.link === 'but' ? 'But' : b.link === 'therefore' ? 'Therefore' : 'Meanwhile'}</b> (${esc(b.because)}): `}${esc(b.action)}</p>
 ${[...(b.says ?? []), ...(b.caption ? [b.caption] : [])].map((l) => `<p class="c">${esc(l)}</p>`).join('')}<dl>${b.play ? row('Wants', b.play.wants) + row('Changes', `${b.play.from} → ${b.play.to}`) + row('We look at', b.play.eye) + row('Why we leave', b.play.cut) : ''}${row('Sound', b.sound)}${row('Viewer knows', b.knows)}${row('Assumes', b.assumes)}${row('Wonders', b.question)}${row('Feels', b.emotion)}${row('Purpose', b.purpose.join(', '))}<dt>Weakness</dt><dd class="w">${esc(b.weakness)}</dd></dl></div></section>`).join('')}
 <h2>Story tests</h2><dl>${Object.entries(s.tests).map(([k, v]) => row(k, v)).join('')}</dl></main></html>`;
 }
 
 /** Everything that can be judged on paper. */
-export function reviewScript(s: Story): { duration: number; problems: string[] } {
+export function reviewScript(s: Story, requireDirection = false): { duration: number; problems: string[] } {
   const duration = s.beats.at(-1)!.to, text = scriptText(s);
-  return { duration, problems: [...reviewStory(s, duration, text), ...reviewText(text, duration).map((m) => `text: ${m}`)] };
+  const d = directionOf(s);
+  const notes: string[] = d ? reviewDirection(d, duration) : requireDirection ? ['missing direction: add shots and rough intervals'] : [];
+  if (requireDirection && s.struggle && !s.chain && !s.craft?.without?.chain?.trim()) notes.push('chain: a story with an ordeal needs its rule, its threat and the price of each answer (references/intensity.md), or a reason in craft.without.chain');
+  return { duration, problems: [...notes, ...reviewStory(s, duration, text), ...reviewText(text, duration).map((m) => `text: ${m}`)] };
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const id = process.argv[2] ?? '', file = new URL(`../src/episodes/${id}.story.ts`, import.meta.url);
+  const directed = process.argv[2] === '--directed', id = process.argv[directed ? 3 : 2] ?? '', file = new URL(`../src/episodes/${id}.story.ts`, import.meta.url);
   if (!/^[\w-]+$/.test(id) || !existsSync(file)) { console.error('usage: node scripts/storyboard.ts <episode>   (needs src/episodes/<episode>.story.ts)'); process.exit(1); }
   const s = Object.values(await import(file.href)).find((x): x is Story => !!x && typeof x === 'object' && 'beats' in x && 'hooks' in x);
   if (!s) { console.error(`${id}.story.ts exports no Story`); process.exit(1); }
-  const { duration, problems } = reviewScript(s); mkdirSync('out', { recursive: true });
+  const { duration, problems } = reviewScript(s, directed); mkdirSync('out', { recursive: true });
   writeFileSync(`out/${id}-script.html`, storyboard(s, duration, [], problems));
   console.log(`${problems.length ? 'FAIL' : 'PASS'} ${id} on paper: ${duration.toFixed(1)}s, ${s.beats.length} beats`); for (const p of problems) console.log(`  ${p}`);
   console.log(`out/${id}-script.html  (sketches, not renders)`); process.exit(problems.length ? 1 : 0);

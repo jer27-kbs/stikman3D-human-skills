@@ -28,3 +28,9 @@ Colours are those of the finished picture. After the first render, pick them aga
 ## Check
 - `npm run story <id>`: separation, families, gaps, and the page shows every tone in colour and in grey, with the sketches of the beats.
 - `npm run look <id>`: the same questions on the rendered film (see `quality-control.md`).
+
+## Optional starting values for a cold exterior
+
+Night #101827, middle distance #29364D, ivory #F4F6FF. Choose one motivated accent such as #FFD17A for warmth or love, #FF5353 for danger or #8467D7 for mystery. Plant it early and let it grow or disappear with the action. A cold sky can rim a face from behind. A gold lining opened toward a face can bounce warm light up into it. Keep the surroundings quiet enough to read a hand against snow. State the contrast strategy and emotional purpose in light and change.
+
+Check the actual opening, decision, release, contact and payoff frames in grey and as colour thumbnails, including any missed by the per-beat sample. Recompose or relight until the subject, action and object read at a glance. Global contrast and view counts cannot establish why a film worked.

@@ -1,4 +1,5 @@
 // The script as data: written before the animation, read by `npm run check` and turned into a storyboard.
+import { reviewChain, type Chain } from './chain.ts';
 import { reviewCraft, type Craft } from './craft.ts';
 import type { Mood } from './face.ts';
 import type { TextCue } from './type/cues.ts';
@@ -56,7 +57,7 @@ export type Story = {
   clarity?: Clarity; heart?: Heart; struggle?: Struggle; /** Longest duration allowed, 45 s unless the user asks for more. */ limit?: number;
   /** Why this script was set aside. The check then reports it instead of judging it. */ shelved?: string;
   /** Date the user approved the finished film, when it was made before the craft block existed. The newer rules are then not applied to it (a craft block, when there is one, is still checked). */ approved?: string;
-  craft?: Craft;
+  craft?: Craft; /** Rule, threat and price of each answer: for stories with danger or an ordeal. */ chain?: Chain;
   title: string; insight: string; premise: string; goal: string; stakes: string;
   hooks: { image: string; question: string; verdict: string }[]; /** Index of the chosen hook. */ chosen: number;
   /** The question the opening asks, and its answers. */ promise: string;
@@ -131,6 +132,7 @@ export function reviewStory(s: Story, duration: number, text: TextCue[] = []): s
   if (duration - s.payoff.at < 1.5) out.push(`only ${(duration - s.payoff.at).toFixed(1)}s after the payoff: leave at least 1.5s to feel it`);
   if (s.plant && s.plant.at > duration * 0.4) out.push('the planted detail comes late: it will read as an explanation');
   if (!s.approved || s.craft) out.push(...reviewCraft(s, duration, text));
+  if (s.chain) out.push(...reviewChain(s.chain, duration));
   return out;
 }
 

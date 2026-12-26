@@ -11,6 +11,9 @@ Units: metres, seconds, radians. World: +Y up, camera looks from +Z. An actor at
 | `engine/face.ts` | `Face`, `MOODS`, `feel(t, [[0,'hope'],[2.1,'shock',0.15],[2.6,'cry',0.8]])`, `soften(face)` (a smile seen from above) |
 | `engine/hands.ts`, `engine/Fingers.tsx` | hands with three fingers and a thumb for close shots: `handOf`, `turnHand`, `fingersTo`, `inPalm`, `OPEN`, `REST`, `FIST`, and `<Fingers h>` |
 | `engine/acting.ts` | gestures layered on a pose: `shiver`, `sob`, `hugSelf`, `handToMouth`, `wipeTear`, `shieldHead`, `handsOnCheeks`, `cheer`, `openArms`, `hop`, `hold` (embrace), `kneel`, `touch` (hand on a world point), `sigh`, `nod`, `neck` (where a scarf sits), `alive` (last layer: breath, drift), `collapse` and `getUp` (hit the ground, get up 0.72 m further), `stoop` (old age) |
+| `engine/wind.ts`, `engine/WindScene.tsx` | one wind for everything: `gust`, `breath`, `brace` (body), `streamer`, `carried`; `WindScarf`, `Streamer`, `WindLines`, `Debris`, `Mist`; `Grass` takes `wind` and `t`. See `intensity.md` |
+| `engine/camera.ts` | `View` (with `roll`), `dive`, `chase`, `handheld`, `jolt`, `blend` |
+| `engine/chain.ts` | the `chain` block and its review: rule, threat, turns, object, first and last gesture |
 | `engine/edit.ts` | `edit(takes)`: which stretches of the animation are kept, their speed, and memories |
 | `engine/world.tsx` | outdoor and indoor richness: `Board` (wood grain), `Ground` (wet or dry), `Mirror` (reflection in wet ground), `Glow` (halo), `StarField`, `Hills` (village lights), `Trees`, `Grass` (flowers), `Grade` (vignette, warmth) |
 | `engine/Stickman.tsx` | `<Stickman actor color outline eyes blink face time age>` (`face` = expression and tears, without it two dots; `age` 0 to 1 = grey moustache, then white hair and beard), `blinkOn(t, [times])` for meaning, `blinkAt(t, seed)` for background |
@@ -104,6 +107,7 @@ const CUT = edit([{ from: 0, to: 2.75, speed: 1.2 }, { from: 4.6, to: 7.4 }, { f
 | `note ...: approved ...` | a film delivered before these rules (`approved: '<date>'` in the story): the new checks are not applied |
 | `story: ...` | a hole in the beat sheet: see `visual-storytelling.md` |
 | `framing: ...`, `eye trace: ...` | the point given by `focus` is off-screen or jumps at a cut: move the camera, or correct `focus` |
+| `wind: ...`, `camera: ...`, `chain: ...` | see `intensity.md`; the message says what to change |
 | `text: ...` | too short to read, before its event, or two texts at once |
 
 A deliberate fast move (a flinch, a jump) may exceed the jerk limit: keep it if it looks right, and say so. The check does not see intersections or anything drawn only in the `.tsx`.

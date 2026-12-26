@@ -43,7 +43,9 @@ From a video you like: `/video-rea <file>`, then `/video-brief`, then `/still-hu
 ## What it checks
 
 - **The script, before any 3D** (`npm run story <id>`): what is at stake, the fall and the rise, repetitions, colours, one single ending.
+- **Why each event happens** (`npm run direct <id>`, for new films): the shot plan, the rule of the story, a threat that keeps growing, what each answer costs.
 - **Every frame** (`npm run check`): sliding feet, unreachable limbs, lost contacts, events nobody reacts to, unreadable text, smiles that look angry from above.
+- **Wind and camera**: gusts that jump or never change, a camera that shakes too long or ends crooked. The 10-second scene `gale` shows both in use.
 - **The picture** (`npm run look <id>`): colour, grey and phone size, and where the eye goes.
 - **The sound**: each planned silence is measured, and the sound that fills it is named.
 

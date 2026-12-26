@@ -26,7 +26,7 @@ The percentages come from this one film: use them as a starting point, not a law
 6. **Repeat the shot, change the act.** The second try uses the same place and the same camera as the first, so that the difference is understood at once. If only the result differs, it is a second lap: give it a new risk, price, knowledge or intention, and let the danger last until the act is done (`scene-design.md`, 2 and 3).
 7. **Someone else pays, and we know it before the hero does.** Best in the same picture: he stands up in front, his father repairs the step behind his back.
 8. **One ordeal, told fully.** In 45 s two falls are two halves of nothing.
-9. Every stage answers one question and opens the next. If a beat opens none, cut it.
+9. Every stage answers one question and opens the next, and the answer itself causes the next problem (`chain`, see `intensity.md`). If a beat opens none, cut it.
 
 ## One symbol, one meaning
 The client of "The Planks" could not tell whether the star was the mother or the goal. A symbol with two possible meanings has none. Choose one, **say it once in plain words while someone points at it** ("Mom wanted you to reach your dream."), and let everything else in the film agree with it: what is said on arrival, where it hangs at the end. People keep their own object (her photo, her scarf). Write it in `clarity.sign {thing, means, said}`, or `'literal'` when nothing is a symbol; the check looks for `said` among the texts.
